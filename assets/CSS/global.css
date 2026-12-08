@@ -88,6 +88,7 @@ body {
 /* CELULARES */
 @media screen and (max-width: 767px) {
     .menu {
+        border-bottom: 1.3px solid var(---secondary-color);
         height: auto;
         min-height: 0;
         padding: 12px 0;

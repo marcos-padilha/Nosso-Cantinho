@@ -248,7 +248,7 @@ input[type="file"] {
 }
 
 /* TABLETS */
-@media screen and (max-width: 1024px) {
+@media screen and (max-width: 1000px) {
     .timeline {
         padding: 20px;
     }
@@ -296,13 +296,12 @@ input[type="file"] {
 /* CELULARES */
 @media screen and (max-width: 767px) {
     .timeline {
-        margin-top: 0;
+        margin-top: 50px;
         padding: 20px 12px;
     }
 
     .t1-1 h1 {
         font-size: 1.5rem;
-        line-height: 1.4;
         padding: 15px 5px;
     }
 
@@ -362,7 +361,8 @@ input[type="file"] {
 
     /* Bolinhas */
     .timeline-item::after {
-        left: 16px;
+        left: 17.99999px;
+        top: 5px;
         transform: translateX(-50%);
         width: 18px;
         height: 18px;
@@ -381,7 +381,10 @@ input[type="file"] {
     .timeline-item time,
     .timeline-item:nth-child(odd) time,
     .timeline-item:nth-child(even) time {
+        order: -1;
         align-self: flex-start;
+        position: relative;
+        z-index: 1;
         margin: 0;
         font-size: 1rem;
         padding: 8px 15px;
