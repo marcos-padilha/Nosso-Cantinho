@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../assets/CSS/global.css">
+    <link rel="stylesheet" href="../assets/CSS/NossaHistoria.css">
+    <link rel="stylesheet" href="../assets/CSS/components.css">
+    <title>Nosso cantinho</title>
+</head>
+
+<body>
+
+    <menu class="menu">
+
+
+        <ul>
+            <li><a href="../index.html">☕︎</a></li>
+            <li><a href="../Pages/NossaHistoria.html">Nossa História</a></li>
+            <li><a href="../Pages/NossoViverEmDeus.html">Nosso Viver em Deus</a></li>
+            <li><a href="../Pages/SonhosViagens.html">Sonhos e Viagens</a></li>
+            <li><a href="../Pages/NossoFuturo.html">Nosso Futuro</a></li>
+            <li><a href="../Pages/MetasProfissionais.html">Metas Profissionais</a></li>
+            <li><a href="../Pages/MetasPessoais.html">Metas Pessoais</a></li>
+        </ul>
+    </menu>
+
+    <main>
+        <div class="blur-bg"></div>
+
+        <section class="timeline">
+            <header class="t1-1">
+                <h1>Cada momento é mais especial com você do lado</h1>
+            </header>
+
+            <div class="add-data">
+                <form class="form-data">
+                    <label> Qual memória vale apena adicionar hoje?</label>
+                    <input class="titulo" type="text" placeholder="Título da data" id="titulo-data">
+                    <textarea class="descricao" placeholder="Uma breve descrição" id="text-data"></textarea>
+                    <input class="data" type="date" id="data">
+                    
+                    <label for="img" class="new-img"><img src="../assets/images/camera-circle.svg" alt="imagem"></label>
+                    <input class="new-image" type="file" accept="image/*" id="img">
+                    <img id="preview" alt="">
+
+                    <button type="submit" class=btn-data id="btn-data"> Adicionar </button>
+                </form>
+            </div>
+
+            <div class="timeline-container" id="data-js">
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../assets/JS/Global.js"></script>
+    <script src="../assets/JS/NossaHistoria.js"></script>
+</body>

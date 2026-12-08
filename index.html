@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/assets/CSS/global.css">
+    <link rel="stylesheet" href="/assets/CSS/home.css">
+    
+    <title>Nosso cantinho</title>
+</head>
+
+<body>
+
+    <menu class="menu">
+
+
+        <ul>
+            <li><a href="index.html">☕︎</a></li>
+            <li><a href="Pages/NossaHistoria.html">Nossa História</a></li>
+            <li><a href="Pages/NossoViverEmDeus.html">Nosso Viver em Deus</a></li>
+            <li><a href="Pages/SonhosViagens.html">Sonhos e Viagens</a></li>
+            <li><a href="Pages/NossoFuturo.html">Nosso Futuro</a></li>
+            <li><a href="Pages/MetasProfissionais.html">Metas Profissionais</a></li>
+            <li><a href="Pages/MetasPessoais.html">Metas Pessoais</a></li>
+        </ul>
+    </menu>
+    
+
+    <section class="home home-background" id="home">
+        <div class="blur-bg"></div>
+
+        <section class="first-content">
+            <h1>Nosso cantinho ❤︎</h1>
+            <p>Fiz esse aqui só pra gente, só não tem tanta coisa kkkk          </p>
+        </section>
+
+        <section class="cards-box">
+            <div class="cards-container">
+
+                <article class="card-small">
+                    <button type="button" class="anaBTN" data-section="ana">Ana's Notebook</button>
+                </article>
+
+                <article class="card-small">
+                    <button type="button" class="marcosBTN" data-section="marcos">Marcos Notebook</button>
+                </article>
+            
+            </div>
+
+            <div class="card">
+                <button type="button" class="poemasBTN" data-section="poemas">Coleção de Poemas</button>
+            </div>           
+
+            <div class="cards-container">
+                <article class="card-small">
+                    <button type="button" class="cursosBTN" data-section="cursos">Cursos</button>
+                </article>
+               
+                <article class="card-small">
+                    <button type="button" class="livrosBTN" data-section="livros">Livros</button>
+                </article>
+              
+                <article class="card-small">
+                    <button type="button" class="treinosBTN" data-section="treinos">Treinos</button>
+                </article>
+              
+                <article class="card-small">
+                    <button type="button" class="sitesBTN" data-section="sites">Sites</button>
+                </article>
+             
+            </div>
+        </section>
+       
+        <dialog id="content-dialog" >
+            <button type="button" id="close-dialog">X</button>
+            <h2 id="dialog-title"></h2>
+            <div id="dialog-content">
+                <button type="button" id="adicionar-poema">+ Adicionar poema</button>
+
+                <ul id="lista-poemas"></ul>
+               
+                <form id="form-poema" style="display: none;">
+
+                    <label for="titulo-poema">Título</label>
+                    <input type="text" id="titulo-poema" required>
+
+                    <label for="conteudo-poema">Poema</label>
+                    <textarea id="conteudo-poema" required></textarea>
+
+                    <label for="imagem-poema">Imagem (opcional)</label>
+                    <input type="file" id="imagem-poema" accept="image/*">
+
+                    <button type="submit">Salvar poema</button>
+
+                </form>
+
+                <section id="poema-selecionado">
+                    <button type="button" id="voltar-poemas">←</button>
+                    <h3 id="poema-titulo"></h3>
+                    <img id="poema-imagem" alt="">
+                    <p id="poema-texto"></p>
+                </section>
+
+            </div>
+        </dialog>
+
+
+
+        
+
+    </section>
+
+    <script src="/assets/JS/Global.js"></script>
+    <script src="/assets/JS/Home.js"></script>
+</body>
+</html>

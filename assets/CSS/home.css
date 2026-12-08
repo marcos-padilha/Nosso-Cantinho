@@ -1,0 +1,391 @@
+.home {
+    margin: 10vh auto 0 auto;
+    color: var(---secondary-color);
+    overflow: hidden;
+    position: relative;
+    height: 90vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.home-background {
+    padding: 30px 50px;
+    height: 90vh;
+    width: 100vw;
+}
+
+.blur-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+    linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.156)),
+    url("../images/confetti-doodles.svg");
+
+    background-position: center 40%;
+    background-size:cover;
+    background-repeat: no-repeat;
+
+    filter: blur(3px);
+    transform: scale(1);
+    pointer-events: none;
+}
+
+.first-content {
+    padding: 2vh 0 5vh 0;
+    align-items: center;
+    width: 100%;
+    color: var(---secondary-color)
+}
+
+.first-content h1, .first-content p {
+    font-family: 'Lora', Sans-serif;
+    text-align: center;
+}
+
+.cards-box {
+    font-family: 'Nunito Sans', sans-serif;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    margin: 0 auto;
+    gap: 3vh;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2vh 1vw;
+}
+
+.card .poemasBTN {
+    color: var(---secondary-color);
+    text-align: center;
+    width: 100%;
+    padding: 2vh 0;
+    padding: 5vh 10vw;
+    border-radius: 10px;
+    background-color: rgb(0, 0, 0, 0.7);
+}
+
+.card .poemasBTN:hover {
+    text-align: center;
+    width: 100%;
+    padding: 2vh 0;
+    padding: 5vh 10vw;
+    border-radius: 10px;
+    background-color: rgba(156, 156, 156, 0.7);
+}
+
+.cards-container button {
+    font-size: 14px;
+    width: 100%;
+    color: var(---secondary-color);
+    text-align: center;
+    border-radius: 10px;
+    background-color: rgb(0, 0, 0, 0.7);
+    padding: 5vh;
+}
+
+.cards-container button:hover {
+    border-radius: 10px;
+    background-color: rgba(156, 156, 156, 0.7);
+    overflow:hidden;
+}
+
+dialog {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 22px;
+    margin: 6vh auto;
+    background-color: rgba(255, 255, 255, 0.683);
+    width: 80%;
+}
+
+#close-dialog {
+    height: 20px;
+    width: 20px;
+    align-self: flex-end;
+    margin: 1vh 1vw 0 0;
+}
+
+#close-dialog:hover {
+background-color: rgba(0, 0, 0, 0.3);
+border-radius:100px;
+}
+
+#adicionar-poema {
+    border-radius: 100px;
+    margin: 1vh;
+    padding: 10px
+}
+
+#adicionar-poema:hover {
+    
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+dialog button {
+    border: none;
+    background-color: transparent;
+
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+dialog:not([open]) {
+    display: none;
+}
+
+#lista-poemas {
+    max-height: 45vh;
+    overflow-y: auto;
+    list-style: none;
+    padding: 10px;
+    margin: 0;
+}
+
+#lista-poemas li {
+    padding: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+#lista-poemas li:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+#poema-imagem {
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+#poema-selecionado {
+    display: none;
+    justify-content: center;
+    margin: 20px;
+}
+
+#poema-selecionado img {
+    object-fit:cover;
+    height: 500px;
+    width: auto;
+}
+
+#voltar-poemas {
+    width: 100%;
+    align-self: center;
+    display: block;
+    height: auto;
+    padding: 8px 16px;
+    margin: 10px;
+    color: var(---quinary-color);
+
+    border: none;
+    border-radius: 20px;
+
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#voltar-poemas:hover {
+    background-color: rgba(0, 0, 0, 0.3);
+    transform: translateX(-4px);
+}
+
+/* TABLETS */
+@media screen and (max-width: 1024px) {
+    .home {
+        width: 100%;
+        min-height: 90vh;
+        height: auto;
+        padding: 30px 30px;
+    }
+
+    .first-content {
+        padding: 3vh 0;
+    }
+
+    .first-content h1 {
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+    }
+
+    .first-content p {
+        font-size: 1rem;
+    }
+
+    .cards-box {
+        gap: 2vh;
+    }
+
+    .cards-container {
+        gap: 15px;
+    }
+
+    .cards-container button {
+        padding: 4vh 2vw;
+    }
+
+    .card .poemasBTN,
+    .card .poemasBTN:hover {
+        padding: 4vh 5vw;
+    }
+
+    dialog {
+        width: 85%;
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+
+    #poema-selecionado img {
+        max-width: 100%;
+        max-height: 400px;
+        height: auto;
+    }
+}
+
+/* CELULARES */
+@media screen and (max-width: 767px) {
+    .home {
+        margin-top: 0;
+        width: 100%;
+        min-height: 90svh;
+        height: auto;
+        padding: 25px 15px;
+        gap: 25px;
+    }
+
+    .home-background {
+        width: 100%;
+        height: auto;
+    }
+
+    .blur-bg {
+        background-position: center;
+        background-size: cover;
+    }
+
+    .first-content {
+        padding: 20px 0;
+    }
+
+    .first-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .first-content p {
+        font-size: 0.9rem;
+        padding: 0 10px;
+    }
+
+    .cards-box {
+        width: 100%;
+        gap: 15px;
+    }
+
+    .cards-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .cards-container button {
+        min-height: 100px;
+        padding: 15px 8px;
+        font-size: 0.85rem;
+    }
+
+    .card .poemasBTN,
+    .card .poemasBTN:hover {
+        padding: 25px 10px;
+        font-size: 0.95rem;
+    }
+
+    dialog {
+        width: 92%;
+        max-width: 100%;
+        max-height: 85dvh;
+        margin: auto;
+        padding: 15px;
+        overflow-y: auto;
+        border-radius: 18px;
+    }
+
+    #dialog-title {
+        font-size: 1.3rem;
+        text-align: center;
+    }
+
+    #dialog-content {
+        width: 100%;
+    }
+
+    #lista-poemas {
+        max-height: 40vh;
+        padding: 5px;
+    }
+
+    #lista-poemas li {
+        padding: 12px 8px;
+        font-size: 0.95rem;
+    }
+
+    #form-poema {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #form-poema input,
+    #form-poema textarea {
+        width: 100%;
+        max-width: 100%;
+        padding: 10px;
+    }
+
+    #form-poema textarea {
+        min-height: 150px;
+    }
+
+    #poema-selecionado {
+        margin: 10px 0;
+        width: 100%;
+    }
+
+    #poema-selecionado h3 {
+        font-size: 1.2rem;
+        overflow-wrap: anywhere;
+    }
+
+    #poema-selecionado p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    #poema-selecionado img {
+        width: 100%;
+        max-width: 100%;
+        max-height: 350px;
+        height: auto;
+        object-fit: contain;
+    }
+
+    #voltar-poemas {
+        width: auto;
+        align-self: flex-start;
+        margin: 5px 0 15px;
+    }
+}
