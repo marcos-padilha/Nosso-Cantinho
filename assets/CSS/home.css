@@ -257,24 +257,30 @@ dialog:not([open]) {
 
 /* CELULARES */
 @media screen and (max-width: 767px) {
-    .home {
-        margin-top: 0;
-        width: 100%;
-        min-height: 90svh;
-        height: auto;
-        padding: 25px 15px;
-        gap: 25px;
-    }
+.home {
+    margin-top: 10vh;
+    width: 100%;
+    min-height: 90svh;
+    height: auto;
+    padding: 25px 15px;
+    gap: 25px;
+}
 
-    .home-background {
-        width: 100%;
-        height: auto;
-    }
+.home-background {
+    width: 100%;
+    min-height: 90svh;
+    height: auto;
+}
 
-    .blur-bg {
-        background-position: center;
-        background-size: cover;
-    }
+.blur-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    min-height: 100%;
+    background-position: center;
+    background-size: cover;
+    transform: scale(1.05);
+}
 
     .first-content {
         padding: 20px 0;
