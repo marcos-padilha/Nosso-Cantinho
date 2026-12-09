@@ -1,20 +1,23 @@
 const dialog = document.getElementById("content-dialog");
+const closeDialog = document.getElementById("close-dialog");
 const dialogTitle = document.getElementById("dialog-title");
-const dialogContent = document.getElementById("dialog-content");
+const dialogContent = document.getElementById("dialog-div");
 const dialogDate = document.getElementById("dialog-date");
 
-const closeDialog = document.getElementById("close-dialog");
+const adicionarPoemaBtn = document.getElementById("adicionar-poema");
+const listaPoemas = document.getElementById("lista-poemas");
+const formularioPoema = document.getElementById("form-poema");
+const voltarFormularioBtn = document.getElementById("voltar-form-poema");
+const poemaSelecionado = document.getElementById("poema-selecionado");
+const voltarPoemasBtn = document.getElementById("voltar-poemas");
+const poemaTitulo = document.getElementById("poema-titulo");
+const poemaImagem = document.getElementById("poema-imagem");
+const poemaTexto = document.getElementById("poema-texto");
+
 const cardsBox = document.querySelector(".cards-box");
 
-const listaPoemas = document.getElementById("lista-poemas");
-const poemaSelecionado = document.getElementById("poema-selecionado");
-const poemaTitulo = document.getElementById("poema-titulo");
-const poemaTexto = document.getElementById("poema-texto");
-const poemaImagem = document.getElementById("poema-imagem");
-const adicionarPoemaBtn = document.getElementById("adicionar-poema");
-const formularioPoema = document.getElementById("form-poema");
-const voltarPoemasBtn = document.getElementById("voltar-poemas");
-const voltarFormularioBtn = document.getElementById("voltar-form-poema");
+
+
 
 cardsBox.addEventListener("click", async function(event) {
     const button = event.target.closest("button[data-section]");
@@ -179,7 +182,7 @@ if (adicionarPoemaBtn && formularioPoema) {
 formularioPoema.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const titulo = document.getElementById("titulo-poema").value.trim();
+    const titulo = document.getElementById("inputTitulo").value.trim();
     const conteudo = document.getElementById("conteudo-poema").value.trim();
     const imagem = document.getElementById("imagem-poema").files[0];
 
