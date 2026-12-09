@@ -80,6 +80,7 @@
                 <ul id="lista-poemas"></ul>
                
                 <form id="form-poema" style="display: none;">
+                    <button type="button" id="voltar-form-poema">← Voltar para coleção</button>
 
                     <label for="titulo-poema">Título</label>
                     <input type="text" id="titulo-poema" required>
@@ -87,15 +88,16 @@
                     <label for="conteudo-poema">Poema</label>
                     <textarea id="conteudo-poema" required></textarea>
 
-                    <label for="imagem-poema">Imagem (opcional)</label>
+                    <label for="imagem-poema" class="new-img"><img src="../assets/images/camera-circle.svg" alt="imagem"></label>
                     <input type="file" id="imagem-poema" accept="image/*">
+                    <img id="preview" alt="">
 
-                    <button type="submit">Salvar poema</button>
+                    <button type="submit" class="poema-btn">Salvar poema</button>
 
                 </form>
 
                 <section id="poema-selecionado">
-                    <button type="button" id="voltar-poemas">←</button>
+                    <button type="button" id="voltar-poemas">← Voltar para coleção</button>
                     <h3 id="poema-titulo"></h3>
                     <img id="poema-imagem" alt="">
                     <p id="poema-texto"></p>

@@ -13,6 +13,7 @@ const poemaImagem = document.getElementById("poema-imagem");
 const adicionarPoemaBtn = document.getElementById("adicionar-poema");
 const formularioPoema = document.getElementById("form-poema");
 const voltarPoemasBtn = document.getElementById("voltar-poemas");
+const voltarFormularioBtn = document.getElementById("voltar-form-poema");
 
 cardsBox.addEventListener("click", async function(event) {
 
@@ -205,4 +206,31 @@ voltarPoemasBtn.addEventListener("click", async () => {
     adicionarPoemaBtn.style.display = "block";
     
     await abrirColecaoPoemas();
+});
+
+const imagemPoema = document.getElementById("imagem-poema");
+const preview = document.getElementById("preview");
+
+imagemPoema.addEventListener("change", function() {
+    const arquivo = imagemPoema.files[0];
+
+    if (arquivo) {
+        preview.src = URL.createObjectURL(arquivo);
+        preview.style.display = "block";
+    }
+});
+
+voltarFormularioBtn.addEventListener("click", async () => {
+
+    formularioPoema.style.display = "none";
+
+    formularioPoema.reset();
+
+    preview.removeAttribute("src");
+    preview.style.display = "none";
+
+    adicionarPoemaBtn.style.display = "block";
+
+    await abrirColecaoPoemas();
+
 });

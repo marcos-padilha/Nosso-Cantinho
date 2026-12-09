@@ -59,6 +59,18 @@ main {
     justify-content: center;
 }
 
+.titulo, .descricao, .data {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+    border-radius: 22px;
+    border: none;
+    background-color: var(---secondary-color);
+    color: var(---quinary-color);
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+}
+
 .form-data input, .form-data button {
     display: block;
 }
@@ -293,6 +305,24 @@ input[type="file"] {
     }
 }
 
+.titulo,
+.descricao,
+.data {
+    width: 100%;
+    max-width: 100%;
+    font-size: 0.95rem;
+}
+
+.form-data {
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+.form-data .btn-data {
+    width: 100%;
+}
+
 /* CELULARES */
 @media screen and (max-width: 767px) {
     .timeline {
@@ -318,6 +348,10 @@ input[type="file"] {
     }
 
     .titulo, .descricao, .data {
+        box-sizing: border-box;
+        padding: 10px;
+        border-radius: 22px;
+        border: none;
         background-color: var(---secondary-color);
         color: var(---quinary-color);
     }
@@ -411,4 +445,33 @@ input[type="file"] {
         max-height: 300px;
         object-fit: contain;
     }
+}
+
+.titulo,
+.descricao,
+.data {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 12px;
+    font-size: 0.9rem;
+    border-radius: 15px;
+}
+
+.descricao {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-data {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+}
+
+.form-data .btn-data {
+    width: 100%;
+    padding: 12px;
+    border-radius: 20px;
 }

@@ -129,6 +129,66 @@ dialog {
     background-color: rgba(0, 0, 0, 0.3);
 }
 
+
+#form-poema label {
+    justify-content: center;
+    display: flex;
+    margin: 20px auto 0 auto;
+    width: 100%;
+    align-self: center;
+    
+}
+
+button {
+
+
+}
+
+#titulo-poema, #conteudo-poema {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 10px;
+    border-radius: 17px;
+    border: none;
+    background-color: var(---secondary-color);
+    color: var(---quinary-color);
+    margin:  auto  auto;
+}
+
+#imagem-poema {
+    display: none;
+}
+
+.new-img {
+    display: flex;
+    cursor: pointer;
+    margin: 25px auto;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+}
+
+.new-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+#preview {
+    display: none;
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 2vh auto;
+}
+
 dialog button {
     border: none;
     background-color: transparent;
@@ -219,8 +279,43 @@ dialog:not([open]) {
     transition: 0.3s;
 }
 
+.poema-btn {
+    padding: 7px;
+    border-radius: 30px;
+    width: 20%;
+    background-color: var(---quinary-color);
+    justify-content: center;
+    display: flex;
+    margin: 20px auto 20px auto;
+    transition: background-color 0.3s;
+}
+
+.poema-btn:hover {
+    border-radius: 30px;
+    width: 20%;
+    margin-bottom: 20px;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
 #voltar-poemas:hover {
     background-color: rgba(0, 0, 0, 0.3);
+    transform: translateX(-4px);
+}
+
+#voltar-form-poema {
+    width: 100%;
+    padding: 8px 16px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 20px;
+    background-color: transparent;
+    color: black;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#voltar-form-poema:hover {
+    background-color: rgba(0, 0, 0, 0.15);
     transform: translateX(-4px);
 }
 
@@ -274,7 +369,24 @@ dialog:not([open]) {
         max-height: 400px;
         height: auto;
     }
+
+        #form-poema {
+        width: 100%;
+        max-width: 550px;
+        margin: 0 auto;
+    }
+
+    #titulo-poema,
+    #conteudo-poema {
+        width: 100%;
+    }
+
+    .poema-btn {
+        width: 40%;
+    }
 }
+
+
 
 /* CELULARES */
 @media screen and (max-width: 767px) {
@@ -424,4 +536,45 @@ dialog:not([open]) {
         align-self: flex-start;
         margin: 5px 0 15px;
     }
+
+    #form-poema {
+    width: 100%;
+    max-width: 100%;
+    padding: 5px;
 }
+
+#form-poema label {
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+#titulo-poema,
+#conteudo-poema {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 12px;
+    font-size: 0.9rem;
+    border-radius: 12px;
+}
+
+#conteudo-poema {
+    min-height: 150px;
+}
+
+.poema-btn {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px;
+    margin: 10px auto 15px;
+    font-size: 0.9rem;
+}
+
+#preview {
+    width: min(200px, 100%);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+}
+
