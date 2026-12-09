@@ -257,6 +257,9 @@ dialog:not([open]) {
 }
 
 #poema-selecionado img {
+    display: flex;
+    margin: 10px auto;
+    justify-content: center;
     border-radius: 10px;
     object-fit:cover;
     height: 500px;
