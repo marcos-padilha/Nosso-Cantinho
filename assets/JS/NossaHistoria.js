@@ -24,13 +24,17 @@ function criarMemoria(memoria) {
 
     content.append(h2, p);
 
-    if (memoria.image_url) {
-        const img = document.createElement("img");
-        img.src = memoria.image_url;
-        img.alt = memoria.title;
-        content.append(img);
-    }
+if (memoria.image_url) {
+    const img = document.createElement("img");
 
+    img.src = memoria.image_url;
+    img.alt = memoria.title;
+
+    img.loading = "lazy";
+    img.decoding = "async";
+
+    content.append(img);
+}
     article.append(content, time);
 
     timeline.append(article);
@@ -43,12 +47,14 @@ async function carregarMemorias() {
 
         timeline.innerHTML = "";
 
-    const memoriasOrdenadas = resultado.memories.sort((a, b) => {
-        return new Date(b.memory_date) - new Date(a.memory_date);
-    });
+        const memoriasOrdenadas = [...resultado.memories].sort(
+            (a, b) => a.memory_date.localeCompare(b.memory_date)
+        );
+
         memoriasOrdenadas.forEach(memoria => {
             criarMemoria(memoria);
         });
+
     } catch (erro) {
         if (erro.message === "Acesso não autorizado") {
             localStorage.removeItem("couple_token");
@@ -64,6 +70,11 @@ async function carregarMemorias() {
 
             return;
         }
+
+        console.error("Erro ao carregar memórias:", erro);
+        alert("Não foi possível carregar as memórias.");
+    }
+}
 
 // 6 - Add memória
 formulario.addEventListener("submit", async function(event) {
@@ -105,7 +116,6 @@ formulario.addEventListener("submit", async function(event) {
             image_type: tipoImagem
         });
 
-        criarMemoria(resultado.memory);
 
         formulario.reset();
 
@@ -144,4 +154,4 @@ async function iniciarHistoria() {
 }
     
 
-iniciarHistoria();}}
+iniciarHistoria();
