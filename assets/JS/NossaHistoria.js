@@ -43,16 +43,20 @@ async function carregarMemorias() {
 
         timeline.innerHTML = "";
 
-        resultado.memories.forEach(memoria => {
+    const memoriasOrdenadas = resultado.memories.sort((a, b) => {
+        return new Date(b.memory_date) - new Date(a.memory_date);
+    });
+        memoriasOrdenadas.forEach(memoria => {
             criarMemoria(memoria);
         });
-
     } catch (erro) {
         if (erro.message === "Acesso não autorizado") {
             localStorage.removeItem("couple_token");
+            localStorage.removeItem("couple_theme");
+
             sessionToken = null;
 
-            const entrou = await fazerLogin();
+            const entrou = await iniciarAutenticacao();
 
             if (entrou) {
                 await carregarMemorias();
@@ -60,11 +64,6 @@ async function carregarMemorias() {
 
             return;
         }
-
-        console.error(erro);
-        alert("Não foi possível carregar as memórias.");
-    }
-}
 
 // 6 - Add memória
 formulario.addEventListener("submit", async function(event) {
@@ -136,4 +135,13 @@ inputImg.addEventListener("change", () => {
     }
 });
 
-carregarMemorias();
+async function iniciarHistoria() {
+    const entrou = await iniciarAutenticacao();
+
+    if (!entrou) return;
+
+    await carregarMemorias();
+}
+    
+
+iniciarHistoria();}}

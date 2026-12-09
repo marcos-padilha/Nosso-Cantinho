@@ -139,13 +139,9 @@ dialog {
     
 }
 
-button {
-
-
-}
-
 #titulo-poema, #conteudo-poema {
     display: flex;
+    align-items: center;
     flex-direction: column;
     justify-content: center;
     box-sizing: border-box;
@@ -154,7 +150,7 @@ button {
     border: none;
     background-color: var(---secondary-color);
     color: var(---quinary-color);
-    margin:  auto  auto;
+    margin: 0 auto;
 }
 
 #imagem-poema {
@@ -235,27 +231,33 @@ dialog:not([open]) {
     background-color: rgba(255, 255, 255, 0.5);
 }
 
-#poema-imagem {
-    max-width: 100%;
-    max-height: 300px;
-    object-fit: contain;
-}
-
 #poema-selecionado {
-    display: none;
+    display: flex;
+    width: 100%;
     justify-content: center;
-    margin: 20px;
+    margin: 20px auto;
     overflow-y: auto;
-
+    overflow-x: hidden;
 }
 
 #poema-selecionado p {
+    width: 100%;
+    display:flex;
+    text-align: center;
+    margin: 0 auto;
+    justify-content: center;
     white-space: pre-wrap;
-    overflow-wrap: anywhere;
     line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+#poema-titulo {
+    display:flex;
+    justify-content: center;
 }
 
 #poema-selecionado img {
+    border-radius: 10px;
     object-fit:cover;
     height: 500px;
     width: auto;
@@ -506,7 +508,6 @@ dialog:not([open]) {
         margin: 10px 0;
         gap: 12px;
         overflow-y: auto;
-
     }
 
     #poema-selecionado h3 {
@@ -516,6 +517,7 @@ dialog:not([open]) {
     }
 
     #poema-selecionado p {
+        text-align: center;
         width: 100%;
         font-size: 0.95rem;
         line-height: 1.7;
@@ -523,18 +525,26 @@ dialog:not([open]) {
         overflow-y: auto;
     }
 
+    #poema-imagem {
+        border-radius: 10px;
+    }
+
     #poema-selecionado img {
+        margin: 10px auto;
         display: block;
         width: 100%;
         max-width: 100%;
         max-height: 40dvh;
         height: auto;
         object-fit: contain;
+        border-radius: 20px;
     }
+
     #voltar-poemas {
+        display: flex;
         width: auto;
-        align-self: flex-start;
-        margin: 5px 0 15px;
+        justify-content: center;
+        margin: 5px auto 15px;
     }
 
     #form-poema {

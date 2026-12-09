@@ -69,3 +69,16 @@ async function garantirLogin() {
 
     return await fazerLogin();
 }
+
+async function iniciarAutenticacao() {
+    const entrou = await garantirLogin();
+
+    if (!entrou) {
+        document.body.style.display = "none";
+        return false;
+    }
+
+    document.body.style.display = "block";
+
+    return true;
+}

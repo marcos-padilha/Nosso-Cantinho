@@ -1,6 +1,7 @@
 const dialog = document.getElementById("content-dialog");
 const dialogTitle = document.getElementById("dialog-title");
 const dialogContent = document.getElementById("dialog-content");
+const dialogDate = document.getElementById("dialog-date");
 
 const closeDialog = document.getElementById("close-dialog");
 const cardsBox = document.querySelector(".cards-box");
@@ -16,24 +17,26 @@ const voltarPoemasBtn = document.getElementById("voltar-poemas");
 const voltarFormularioBtn = document.getElementById("voltar-form-poema");
 
 cardsBox.addEventListener("click", async function(event) {
-
     const button = event.target.closest("button[data-section]");
-
     if (!button) return;
-
     const section = button.dataset.section;
-
     dialogTitle.textContent = button.textContent;
 
-    if (section === "poemas") {
+
+if (section === "poemas") {
+    dialogDate.style.display = "none";
     dialog.showModal();
     await abrirColecaoPoemas();
     } else {
         const hoje = new Date();
-        dialogContent.textContent = hoje.toLocaleDateString("pt-BR");
+        dialogDate.textContent = hoje.toLocaleDateString("pt-BR");
+        adicionarPoemaBtn.style.display = "none";
+        listaPoemas.style.display = "none";
+        formularioPoema.style.display = "none";
+        poemaSelecionado.style.display = "none";
+        dialogDate.style.display = "block";
         dialog.showModal();
-}
-
+    }
 });
 
 closeDialog.addEventListener("click", function() {
@@ -129,7 +132,6 @@ function criarListaPoemas(poemas) {
         const li = document.createElement("li");
 
         li.textContent = poema.title;
-
         li.addEventListener("click", () => {
             exibirPoema(
                 poema,
@@ -148,6 +150,9 @@ function criarListaPoemas(poemas) {
 
 // 13 - ABRIR COLEÇÃO DE POEMAS
 async function abrirColecaoPoemas() {
+    dialogDate.style.display = "none";
+    adicionarPoemaBtn.style.display = "block";
+    formularioPoema.style.display = "none";
     listaPoemas.style.display = "block";
     poemaSelecionado.style.display = "none";
 
@@ -188,18 +193,7 @@ formularioPoema.addEventListener("submit", async function(event) {
     await abrirColecaoPoemas();
 });
 
-async function iniciarHome() {
-    const entrou = await garantirLogin();
-
-    if (!entrou) {
-        document.body.style.display = "none";
-        return;
-    }
-
-    document.body.style.display = "block";
-}
-
-iniciarHome();
+iniciarAutenticacao();
 
 voltarPoemasBtn.addEventListener("click", async () => {
     poemaSelecionado.style.display = "none";
