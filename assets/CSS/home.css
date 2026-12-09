@@ -415,8 +415,7 @@ dialog:not([open]) {
         max-height: 40dvh;
         height: auto;
         object-fit: contain;
-    }    
-
+    }
     #voltar-poemas {
         width: auto;
         align-self: flex-start;
