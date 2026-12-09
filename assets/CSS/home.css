@@ -185,6 +185,8 @@ dialog:not([open]) {
     display: none;
     justify-content: center;
     margin: 20px;
+    overflow-y: auto;
+
 }
 
 #poema-selecionado p {
@@ -387,11 +389,12 @@ dialog:not([open]) {
     #poema-selecionado {
         display: flex;
         flex-direction: column;
-        align-items: center;
         height: auto;
         width: 100%;
         margin: 10px 0;
         gap: 12px;
+        overflow-y: auto;
+
     }
 
     #poema-selecionado h3 {
@@ -405,7 +408,7 @@ dialog:not([open]) {
         font-size: 0.95rem;
         line-height: 1.7;
         white-space: pre-wrap;
-        overflow-wrap: anywhere;
+        overflow-y: auto;
     }
 
     #poema-selecionado img {
