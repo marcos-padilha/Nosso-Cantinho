@@ -317,6 +317,11 @@ input[type="file"] {
         padding: 10px 0;
     }
 
+    .titulo, .descricao, .data {
+        background-color: var(---secondary-color);
+        color: var(---quinary-color);
+    }
+
     .form-data label {
         font-size: 0.9rem;
         text-align: center;
