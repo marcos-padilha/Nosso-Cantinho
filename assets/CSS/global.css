@@ -5,6 +5,7 @@
     ---tertiary-color: #72a98ba9;
     ---quaternary-color: #A8CBE0;
     ---quinary-color: #315b70;
+    ---text-color: black;
 }
 
 /* fontes */
@@ -21,8 +22,18 @@
     box-sizing: border-box;
 }
 
+
 body {
     background-color: var(---quinary-color)
+}
+
+body.tema-rosa {
+    ---primary-color: #FFFFFF;
+    ---secondary-color: #FCEBF1;
+    ---tertiary-color: #E8A9C0;
+    ---quaternary-color: #F2C6D5;
+    ---quinary-color: #A64D70;
+    ---text-color: white;
 }
 
 .menu {

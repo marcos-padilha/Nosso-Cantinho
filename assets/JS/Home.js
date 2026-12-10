@@ -196,13 +196,18 @@ formularioPoema.addEventListener("submit", async function(event) {
     await abrirColecaoPoemas();
 });
 
-iniciarAutenticacao();
+async function iniciarHome() {
+    const entrou = await iniciarAutenticacao();
 
-voltarPoemasBtn.addEventListener("click", async () => {
-    poemaSelecionado.style.display = "none";
-    adicionarPoemaBtn.style.display = "block";
-    
-    await abrirColecaoPoemas();
+    if (!entrou) return;
+}
+
+    iniciarHome();
+    voltarPoemasBtn.addEventListener("click", async () => {
+        poemaSelecionado.style.display = "none";
+        adicionarPoemaBtn.style.display = "block";
+        
+        await abrirColecaoPoemas();
 });
 
 const imagemPoema = document.getElementById("imagem-poema");

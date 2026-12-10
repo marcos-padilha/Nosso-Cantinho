@@ -22,6 +22,13 @@ main {
     pointer-events: none;
 }
 
+/* WALLPAPER DO TEMA ROSA */
+body.tema-rosa .blur-bg {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.156)),
+        url("../images/confetti-doodles\ \(1\).svg");
+}
+
 .timeline {
     margin-top: 10vh;
     padding: 2vh;
@@ -125,7 +132,6 @@ input[type="file"] {
 }
 
 .timeline {
-    background-color: var(--background-color);
     min-height: 100vh;
 }
 
