@@ -453,31 +453,31 @@ input[type="file"] {
     }
 }
 
-.titulo,
-.descricao,
-.data {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    padding: 12px;
-    font-size: 0.9rem;
-    border-radius: 15px;
-}
+    .titulo,
+    .descricao,
+    .data {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 12px;
+        font-size: 0.9rem;
+        border-radius: 15px;
+    }
 
-.descricao {
-    min-height: 120px;
-    resize: vertical;
-}
+    .descricao {
+        min-height: 120px;
+        resize: vertical;
+    }
 
-.form-data {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    gap: 12px;
-}
+    .form-data {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
 
-.form-data .btn-data {
-    width: 100%;
-    padding: 12px;
-    border-radius: 20px;
-}
+    .form-data .btn-data {
+        width: 100%;
+        padding: 12px;
+        border-radius: 20px;
+    }

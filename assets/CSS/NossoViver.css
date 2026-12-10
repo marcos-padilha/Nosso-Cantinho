@@ -1,0 +1,23 @@
+.blur-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+    linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.156)),
+    url("../images/confetti-doodles.svg");
+
+    background-position: center ;
+    background-size: auto;
+    background-repeat: repeat-y;
+
+    filter: blur(3px);
+    transform: scale(1);
+    pointer-events: none;
+}
+
+body.tema-rosa .blur-bg {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.156)),
+        url("../images/confetti-doodles\ \(1\).svg");
+}

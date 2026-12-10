@@ -71,6 +71,20 @@ body.tema-rosa {
     margin: 3vw;
 }
 
+/* MENU - TEMA ROSA */
+body.tema-rosa .menu {
+    background-color: var(---quinary-color);
+    color: var(---secondary-color);
+}
+
+body.tema-rosa .menu a {
+    color: var(---secondary-color);
+}
+
+body.tema-rosa .menu a:hover {
+    color: var(---tertiary-color);
+}
+
 /* TABLETS */
 @media screen and (max-width: 1024px) {
     .menu {
