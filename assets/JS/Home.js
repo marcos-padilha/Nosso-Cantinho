@@ -854,9 +854,7 @@ notebookAddLink.addEventListener("click", () => {
 });
 
 
-/* =========================================
-   VOLTAR AOS SUBTEMAS
-========================================= */
+/* VOLTAR AOS SUBTEMAS */
 
 backSubtopicsBtn.addEventListener("click", async () => {
     clearTimeout(notebookSaveTimer);
@@ -874,9 +872,7 @@ backSubtopicsBtn.addEventListener("click", async () => {
 });
 
 
-/* =========================================
-   IMAGENS DOS CADERNOS
-========================================= */
+/* IMAGENS DOS CADERNOS */
 
 // Guarda a posição do cursor antes de abrir o seletor de arquivos.
 let savedNotebookImageRange = null;

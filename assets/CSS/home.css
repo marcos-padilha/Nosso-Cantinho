@@ -601,7 +601,7 @@ dialog:not([open]) {
 /* DIALOG: ocupa toda a tela */
 #notebook-dialog {
     border-radius: 20px;
-    width: 95vw;
+    width: 95dvw;
     height: 95dvh;
     max-width: none;
     max-height: none;
@@ -640,6 +640,13 @@ dialog:not([open]) {
     overflow: hidden;
 }
 
+#notebook-dialog-title {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    margin: 22px auto;
+}
+
 /* ÁREA DO EDITOR */
 #notebook-editor-area {
     display: flex;
@@ -653,6 +660,7 @@ dialog:not([open]) {
 
 /* TÍTULO */
 #notebook-document-title {
+    position: relative;
     flex-shrink: 0;
     margin: 8px 0;
 }
@@ -660,7 +668,7 @@ dialog:not([open]) {
 /* MENU DE FUNCIONALIDADES */
 #notebook-toolbar,
 .notebook-toolbar {
-    position: sticky;
+    position: relative;
     top: 0;
     z-index: 10;
     flex-shrink: 0;
@@ -677,7 +685,6 @@ dialog:not([open]) {
     margin: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    resize: none;
     box-sizing: border-box;
 }
 
@@ -756,288 +763,6 @@ dialog:not([open]) {
     text-align: inherit;
 }
 
-/* TABLETS */
-@media screen and (max-width: 1000px) {
-    .home {
-        width: 100%;
-        min-height: 90vh;
-        height: auto;
-        padding: 30px 30px;
-    }
-
-    .first-content {
-        padding: 3vh 0;
-    }
-
-    .first-content h1 {
-        font-size: clamp(1.8rem, 4vw, 2.5rem);
-    }
-
-    .first-content p {
-        font-size: 1rem;
-    }
-
-    .cards-box {
-        gap: 2vh;
-    }
-
-    .cards-container {
-        gap: 15px;
-    }
-
-    .cards-container button {
-        padding: 4vh 2vw;
-    }
-
-    .card .poemasBTN,
-    .card .poemasBTN:hover {
-        padding: 4vh 5vw;
-    }
-
-    dialog {
-        width: 85%;
-        max-height: 85vh;
-        overflow-y: auto;
-    }
-    
-
-    #poema-selecionado img {
-        max-width: 100%;
-        max-height: 400px;
-        height: auto;
-    }
-
-        #form-poema {
-        width: 100%;
-        max-width: 550px;
-        margin: 0 auto;
-    }
-
-    #inputTitulo,
-    #conteudo-poema {
-        width: 100%;
-    }
-
-    .poema-btn {
-        width: 40%;
-    }
-}
-
-
-
-/* CELULARES */
-@media screen and (max-width: 767px) {
-    .home {
-        margin-top: 35px;
-        width: 100%;
-        min-height: 100vh;
-        padding: 25px 15px;
-        gap: 25px;
-    }
-
-    .home-background {
-        width: 100%;
-        min-height: calc(100vh - 25px);
-        height: 100%;
-    }
-
-    .blur-bg {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        min-height: 100%;
-        background-position: center;
-        background-size: cover;
-        transform: scale(1.05);
-    }
-
-    .first-content {
-        padding: 20px 0;
-    }
-
-    .first-content h1 {
-        font-size: 1.8rem;
-    }
-
-    .first-content p {
-        font-size: 0.9rem;
-        padding: 7px 10px 0 0;
-    }
-
-    .cards-box {
-        width: 100%;
-        gap: 15px;
-    }
-
-    .cards-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .cards-container button {
-        min-height: 100px;
-        padding: 15px 8px;
-        font-size: 0.85rem;
-    }
-
-    .card .poemasBTN,
-    .card .poemasBTN:hover {
-        padding: 25px 10px;
-        font-size: 0.95rem;
-    }
-
-    dialog {
-        width: 92%;
-        max-width: 100%;
-        max-height: 85vh;
-        margin: auto;
-        padding: 15px;
-        border-radius: 18px;
-    }
-
-    #dialog-title {
-        font-size: 1.3rem;
-        text-align: center;
-    }
-
-    #dialog-div {
-        width: 100%;
-        height: auto;
-        max-height: 70vh;
-        overflow-y: auto;
-    }
-
-    #lista-poemas {
-        max-height: 40vh;
-        padding: 5px;
-    }
-
-    #lista-poemas li {
-        padding: 12px 8px;
-        font-size: 0.95rem;
-    }
-
-    #form-poema {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    #form-poema input,
-    #form-poema textarea {
-        width: 100%;
-        max-width: 100%;
-        padding: 10px;
-    }
-
-    #form-poema textarea {
-        min-height: 150px;
-    }
-
-    #poema-selecionado {
-        display: flex;
-        flex-direction: column;
-        height: auto;
-        width: 100%;
-        margin: 10px 0;
-        gap: 12px;
-        overflow-y: auto;
-    }
-
-    #poema-selecionado h3 {
-        font-size: 1.2rem;
-        overflow-wrap: anywhere;
-        text-align: center;
-    }
-
-    #poema-selecionado p {
-        text-align: center;
-        width: 100%;
-        font-size: 0.95rem;
-        line-height: 1.7;
-        white-space: pre-wrap;
-        overflow-y: auto;
-    }
-
-    #poema-imagem {
-        border-radius: 10px;
-    }
-
-    #poema-selecionado img {
-        margin: 10px auto;
-        display: block;
-        width: 100%;
-        max-width: 100%;
-        max-height: 40dvh;
-        height: auto;
-        object-fit: contain;
-        border-radius: 20px;
-    }
-
-    #voltar-poemas {
-        display: flex;
-        width: auto;
-        justify-content: center;
-        margin: 5px auto 15px;
-    }
-
-    #form-poema {
-    width: 100%;
-    max-width: 100%;
-    padding: 5px;
-}
-
-    #form-poema label {
-        margin-top: 10px;
-        font-size: 0.9rem;
-    }
-
-    #inputTitulo,
-    #conteudo-poema {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        padding: 12px;
-        font-size: 0.9rem;
-        border-radius: 12px;
-    }
-
-    #conteudo-poema {
-        min-height: 150px;
-    }
-
-    .poema-btn {
-        width: 100%;
-        max-width: 100%;
-        padding: 12px;
-        margin: 10px auto 15px;
-        font-size: 0.9rem;
-    }
-
-    #preview {
-        width: min(200px, 100%);
-        height: auto;
-        aspect-ratio: 1;
-        object-fit: cover;
-    }
-
-    #notebook-interface {
-        grid-template-columns: 1fr;
-        max-height: 75vh;
-    }
-
-    #notebook-sidebar {
-        border-right: none;
-        border-bottom: 1px solid rgba(0,0,0,.15);
-        max-height: 160px;
-    }
-
-    #notebook-main {
-        padding: 12px;
-    }
-}
-
 /* =========================================
    NOTEBOOKS — TABLETS
 ========================================= */
@@ -1099,12 +824,37 @@ dialog:not([open]) {
     }
 
     #notebook-main {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
         min-height: 0;
+        height: 100%;
         padding: 8px;
+        overflow: hidden;
     }
 
     #notebook-editor-area {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 0;
+        width: 100%;
         min-height: 0;
+        height: 0;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    #notebook-document-content {
+        flex: 1 1 0;
+        width: 100%;
+        min-height: 0;
+        height: 0;
+        max-height: none;
+        margin: 0;
+        box-sizing: border-box;
+        overflow-y: auto;
     }
 
     .notebook-toolbar {
@@ -1122,54 +872,32 @@ dialog:not([open]) {
         padding: 5px 8px;
     }
 
-    #notebook-document-content {
-        min-height: 0;
-        padding: 12px;
-        font-size: 15px;
-    }
 
     #notebook-document-content .notebook-image-wrapper {
         max-width: 100%;
     }
 
     #notebook-document-content .notebook-image-resize {
-        width: 24px;
-        height: 24px;
+        width: 50px;
+        height: 50px;
     }
+
+        #notebook-interface:has(#notebook-editor-area:not([hidden])) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    #notebook-interface:has(#notebook-editor-area:not([hidden])) #notebook-sidebar {
+        display: none !important;
+    }
+
+    #notebook-interface:has(#notebook-editor-area:not([hidden])) #notebook-main {
+        grid-column: 1;
+        width: 100%;
+        min-width: 0;
+        padding: 8px;
+    }
+
 
 }
 
-
-/* =========================================
-   NOTEBOOKS — CELULARES PEQUENOS
-========================================= */
-
-@media screen and (max-width: 480px) {
-
-    #notebook-main {
-        padding: 5px;
-    }
-
-    .notebook-toolbar {
-        max-height: 155px;
-        gap: 4px;
-        padding: 5px;
-    }
-
-    .notebook-toolbar button,
-    .notebook-toolbar select {
-        min-height: 32px;
-        padding: 4px 6px;
-        font-size: .8rem;
-    }
-
-    #notebook-document-content {
-        padding: 9px;
-        font-size: 14px;
-    }
-
-    #notebook-document-title {
-        font-size: 1.1rem;
-    }
-
-}
