@@ -71,51 +71,207 @@
             </div>
         </section>
        
-        <dialog id="content-dialog" >
-            <button type="button" id="close-dialog">X</button>
-            <h2 id="dialog-title"></h2>
-            <div id="dialog-div">
 
+        <!-- DIALOG 1: POEMAS E OUTRAS COLEÇÕES -->
+        <dialog id="content-dialog">
+            <button type="button" id="close-dialog">X</button>
+
+            <h2 id="dialog-title"></h2>
+
+            <div id="dialog-div">
                 <p id="dialog-date"></p>
 
-                <button type="button" id="adicionar-poema">+ Adicionar poema</button>
+                <button type="button" id="adicionar-poema">
+                    + Adicionar poema
+                </button>
 
                 <ul id="lista-poemas"></ul>
-               
-                <form id="form-poema" style="display: none;">
-                    <button type="button" id="voltar-form-poema">← Voltar para coleção</button>
 
-                    <label for="titulo-poema">Título</label>
+                <form id="form-poema" style="display: none;">
+                    <button type="button" id="voltar-form-poema">
+                        ← Voltar para coleção
+                    </button>
+
+                    <label for="inputTitulo">Título</label>
                     <input type="text" id="inputTitulo" required>
 
                     <label for="conteudo-poema">Poema</label>
                     <textarea id="conteudo-poema" required></textarea>
 
-                    <label for="imagem-poema" class="new-img"><img src="../assets/images/camera-circle.svg" alt="imagem"></label>
+                    <label for="imagem-poema" class="new-img">
+                        <img src="../assets/images/camera-circle.svg" alt="imagem">
+                    </label>
+
                     <input type="file" id="imagem-poema" accept="image/*">
                     <img id="preview" alt="">
 
-                    <button type="submit" class="poema-btn">Salvar poema</button>
-
+                    <button type="submit" class="poema-btn">
+                        Salvar poema
+                    </button>
                 </form>
 
-                <section id="poema-selecionado">
-                    <button type="button" id="voltar-poemas">← Voltar para coleção</button>
+                <!-- EXIBIÇÃO DO POEMA SELECIONADO -->
+                <section id="poema-selecionado" style="display: none;">
+                    <button type="button" id="voltar-poemas">
+                        ← Voltar para coleção
+                    </button>
+
                     <h3 id="poema-titulo"></h3>
                     <img id="poema-imagem" alt="">
                     <p id="poema-texto"></p>
                 </section>
-
             </div>
         </dialog>
 
 
+        <!-- DIALOG 2: NOTEBOOKS -->
+        <dialog id="notebook-dialog">
+            <button type="button" id="close-notebook-dialog">X</button>
 
-        
+            <h2 id="notebook-dialog-title"></h2>
+
+            <section id="notebook-interface" hidden>
+
+                <aside id="notebook-sidebar">
+                    <div class="notebook-sidebar-header">
+                        <h3>Temas</h3>
+                        <button type="button" id="add-topic">+</button>
+                    </div>
+
+                    <form id="form-new-topic" hidden>
+                        <input type="text" id="input-new-topic" placeholder="Nome do tema..." maxlength="80" required>
+                        <div class="topic-form-buttons">
+                            <button type="submit">Criar</button>
+                            <button type="button" id="cancel-new-topic">Cancelar</button>
+                        </div>
+                    </form>
+
+
+                    <ul id="notebook-topic-list"></ul>
+                </aside>
+
+                <main id="notebook-main">
+
+                    <div id="notebook-empty">
+                        <h3>Seu caderno</h3>
+                        <p>Selecione um tema para começar.</p>
+                    </div>
+
+
+                    <section id="notebook-subtopics" hidden>
+
+                        <div class="notebook-section-header">
+                            <h3 id="selected-topic-title"></h3>
+
+                            <button type="button" id="add-subtopic">
+                                + Subtema
+                            </button>
+                        </div>
+
+                        <!-- FORMULÁRIO DE NOVO SUBTEMA -->
+                        <form id="form-new-subtopic" hidden>
+
+                            <input
+                                type="text"
+                                id="input-new-subtopic"
+                                placeholder="Nome do subtema..."
+                                maxlength="80"
+                                required
+                            >
+
+                            <div class="topic-form-buttons">
+                                <button type="submit">Criar</button>
+                                <button type="button" id="cancel-new-subtopic">
+                                    Cancelar
+                                </button>
+                            </div>
+
+                        </form>
+
+                        <!-- LISTA DE SUBTEMAS -->
+                        <div id="notebook-subtopic-list"></div>
+
+                    </section>
+
+
+                    <section id="notebook-editor-area" hidden>
+                        <div class="notebook-section-header">
+                            <button type="button" id="back-subtopics">← Voltar aos subtemas</button>
+                            <span id="notebook-save-status">Não salvo</span>
+                        </div>
+
+                       <h3 id="notebook-document-title"></h3>
+
+                        <div id="notebook-toolbar" class="notebook-toolbar">
+                            <button type="button" data-command="bold"><b>B</b></button>
+                            <button type="button" data-command="italic"><i>I</i></button>
+                            <button type="button" data-command="underline"><u>U</u></button>
+                            <button type="button" data-command="strikeThrough"><s>S</s></button>
+                            <button type="button" id="notebook-add-image">🖼️ Imagem</button>
+                            
+       
+                            <input type="file" id="notebook-image-input" accept="image/jpeg,image/png,image/webp" hidden>
+                            <select id="notebook-font-size" aria-label="Tamanho do texto">
+                                <option value="3">Normal</option>
+                                <option value="2">Pequeno</option>
+                                <option value="4">Grande</option>
+                                <option value="5">Muito grande</option>
+                                <option value="6">Título</option>
+                            </select>
+
+                            <label class="notebook-color-control">
+                                Cor do texto
+                                <input type="color" id="notebook-text-color" value="#333333">
+                            </label>
+
+                            <button type="button" data-command="justifyLeft" title="Alinhar à esquerda">&lt;</button>
+                            <button type="button" data-command="justifyCenter" title="Centralizar">|</button>
+                            <button type="button" data-command="justifyRight" title="Alinhar à direita">&gt;</button>
+                            <button
+                            type="button"
+                            data-command="justifyFull"
+                            title="Justificar texto">
+                            ☰
+                        </button>
+                            <button type="button" data-command="insertUnorderedList" title="Lista com marcadores">
+                                • 
+                            </button>
+
+                            <button type="button" data-command="insertOrderedList" title="Lista numerada">
+                                1. 
+                            </button>
+
+                            <button type="button" data-command="indent" title="Criar sublista">
+                                → 
+                            </button>
+
+                            <button type="button" data-command="outdent" title="Voltar um nível">
+                                ← 
+                            </button>                            <div class="notebook-link-control">
+                            <input type="url" id="notebook-link-url" placeholder="Cole o endereço do link...">
+                            <button type="button" id="notebook-add-link">
+                                Adicionar link
+                            </button>
+                        </div>
+                        </div>
+
+                        <div
+                            id="notebook-document-content"
+                            contenteditable="true"
+                            role="textbox"
+                            aria-multiline="true"
+                            data-placeholder="Comece a escrever seu caderno..."
+                        ></div>
+                    </section>
+
+                </main>
+            </section>
+        </dialog>
 
     </section>
 
     <script src="/assets/JS/Global.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
     <script src="/assets/JS/Home.js"></script>
 </body>
 </html>

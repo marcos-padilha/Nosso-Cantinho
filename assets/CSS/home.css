@@ -113,14 +113,14 @@ dialog {
     width: 80%;
 }
 
-#close-dialog {
+#close-dialog, #close-notebook-dialog {
     height: 20px;
     width: 20px;
     align-self: flex-end;
     margin: 1vh 1vw 0 0;
 }
 
-#close-dialog:hover {
+#close-dialog, #close-notebook-dialog:hover {
     background-color: rgba(0, 0, 0, 0.3);
     border-radius:100px;
 }
@@ -329,6 +329,433 @@ dialog:not([open]) {
     transform: translateX(-4px);
 }
 
+
+/* =================================
+   NOTEBOOKS
+================================= */
+
+#notebook-interface {
+    width: 100%;
+    min-height: 60vh;
+    max-height: 70vh;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    overflow: hidden;
+    color: var(---quinary-color);
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+#notebook-interface[hidden],
+#notebook-interface section[hidden],
+#notebook-interface div[hidden] {
+    display: none !important;
+}
+
+#notebook-sidebar {
+    padding: 15px;
+    border-right: 1px solid rgba(0,0,0,.15);
+    overflow-y: auto;
+}
+
+.notebook-sidebar-header,
+.notebook-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#notebook-main {
+    padding: 20px;
+    overflow-y: auto;
+    min-width: 0;
+}
+
+#notebook-topic-list,
+#notebook-document-list {
+    list-style: none;
+}
+
+#notebook-interface button {
+    border: none;
+    border-radius: 20px;
+    padding: 9px 13px;
+    cursor: pointer;
+    color: var(---quinary-color);
+    background: rgba(255,255,255,.5);
+    transition: .2s ease;
+}
+
+#notebook-interface button:hover {
+    background: var(---quaternary-color);
+}
+
+.notebook-subtopic-card {
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.notebook-subtopic-card button {
+    margin-left: 5px;
+}
+
+#notebook-document-title,
+#notebook-document-content {
+    width: 100%;
+    padding: 12px;
+    margin: 10px auto;
+    border: 1px solid rgba(0,0,0,.15);
+    border-radius: 12px;
+    background: transparent;
+    color: var(---quinary-color);
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+#notebook-document-content {
+    min-height: 250px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+#notebook-save-status {
+    font-size: .85rem;
+    margin-top: 8px;
+}
+
+#form-new-topic {
+    margin: 15px 0;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.45);
+}
+
+#form-new-topic[hidden] {
+    display: none !important;
+}
+
+#input-new-topic {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(---quinary-color);
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+.topic-form-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+#form-new-subtopic {
+    margin: 15px 0;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.45);
+}
+
+#form-new-subtopic[hidden] {
+    display: none !important;
+}
+
+#input-new-subtopic {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(---quinary-color);
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+
+#notebook-document-title {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid rgba(0,0,0,.15);
+    border-radius: 10px;
+    background: var(---secondary-color);
+    color: var(---quinary-color);
+    font-size: 1.35rem;
+    font-weight: bold;
+}
+
+.notebook-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.55);
+}
+
+.notebook-toolbar button,
+.notebook-toolbar select {
+    min-height: 34px;
+    padding: 6px 10px;
+    border: 1px solid rgba(0,0,0,.12);
+    border-radius: 8px;
+    background: rgba(255,255,255,.8);
+    color: var(---quinary-color);
+    cursor: pointer;
+}
+
+.notebook-color-control {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: .8rem;
+}
+
+#notebook-text-color {
+    width: 30px;
+    height: 30px;
+    padding: 2px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+
+}
+
+#notebook-document-content ul,
+#notebook-document-content ol {
+    padding-left: 35px;
+    margin: 8px 0;
+}
+
+#notebook-document-content li {
+    padding-left: 5px;
+    margin: 4px 0;
+    line-height: 1.7;
+}
+
+#notebook-document-content ul ul {
+    list-style-type: circle;
+}
+
+#notebook-document-content ul ul ul {
+    list-style-type: square;
+}
+
+#notebook-document-content ol ol {
+    list-style-type: lower-alpha;
+}
+
+#notebook-document-content ol ol ol {
+    list-style-type: lower-roman;
+}
+
+#notebook-document-content {
+    min-height: 420px;
+    padding: 22px;
+    border: 1px solid rgba(0,0,0,.12);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(255,255,255,.82);
+    color: #333;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+}
+
+#notebook-document-content:empty::before {
+    content: attr(data-placeholder);
+    color: #999;
+    pointer-events: none;
+}
+
+#notebook-document-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+#notebook-document-content a {
+    text-decoration: underline;
+}
+
+#notebook-save-status {
+    font-size: .85rem;
+    color: var(---quinary-color);
+}
+
+
+/* DIALOG: ocupa toda a tela */
+#notebook-dialog {
+    border-radius: 20px;
+    width: 95vw;
+    height: 95dvh;
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 15px;
+    border: none;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* INTERFACE: preserva as duas colunas */
+#notebook-interface {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+}
+
+/* SIDEBAR */
+#notebook-sidebar {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* ÁREA PRINCIPAL */
+#notebook-main {
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* ÁREA DO EDITOR */
+#notebook-editor-area {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* TÍTULO */
+#notebook-document-title {
+    flex-shrink: 0;
+    margin: 8px 0;
+}
+
+/* MENU DE FUNCIONALIDADES */
+#notebook-toolbar,
+.notebook-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    flex-shrink: 0;
+    margin: 0 0 10px;
+    background: rgba(255,255,255,.85);
+}
+
+/* ÁREA DE ESCRITA */
+#notebook-document-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    resize: none;
+    box-sizing: border-box;
+}
+
+/* ELEMENTOS OCULTOS */
+#notebook-interface[hidden],
+#notebook-interface section[hidden],
+#notebook-interface div[hidden],
+#notebook-editor-area[hidden] {
+    display: none !important;
+}
+
+#notebook-document-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 12px 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* =========================================
+   IMAGENS DOS NOTEBOOKS
+========================================= */
+
+#notebook-document-content .notebook-image-paragraph {
+    text-align: left;
+    margin: 12px 0;
+    min-height: 1em;
+}
+
+#notebook-document-content .notebook-image-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 400px;
+    max-width: 100%;
+    vertical-align: middle;
+    line-height: 0;
+    box-sizing: border-box;
+}
+
+#notebook-document-content .notebook-image-wrapper img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+#notebook-document-content .notebook-image-resize {
+    position: absolute;
+    right: -8px;
+    bottom: -8px;
+
+    width: 20px;
+    height: 20px;
+
+    border: 2px solid white;
+    border-radius: 50%;
+
+    background: var(---quaternary-color);
+
+    cursor: nwse-resize;
+    touch-action: none;
+
+    z-index: 20;
+
+    box-shadow: 0 1px 6px rgba(0, 0, 0, .35);
+}
+
+#notebook-document-content p,
+#notebook-document-content div,
+#notebook-document-content li,
+#notebook-document-content blockquote {
+    text-align: inherit;
+}
+
 /* TABLETS */
 @media screen and (max-width: 1000px) {
     .home {
@@ -400,29 +827,29 @@ dialog:not([open]) {
 
 /* CELULARES */
 @media screen and (max-width: 767px) {
-.home {
-    margin-top: 35px;
-    width: 100%;
-    min-height: 100vh;
-    padding: 25px 15px;
-    gap: 25px;
-}
+    .home {
+        margin-top: 35px;
+        width: 100%;
+        min-height: 100vh;
+        padding: 25px 15px;
+        gap: 25px;
+    }
 
-.home-background {
-    width: 100%;
-    min-height: calc(100vh - 25px);
-    height: 100%;
-}
+    .home-background {
+        width: 100%;
+        min-height: calc(100vh - 25px);
+        height: 100%;
+    }
 
-.blur-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    min-height: 100%;
-    background-position: center;
-    background-size: cover;
-    transform: scale(1.05);
-}
+    .blur-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        min-height: 100%;
+        background-position: center;
+        background-size: cover;
+        transform: scale(1.05);
+    }
 
     .first-content {
         padding: 20px 0;
@@ -561,38 +988,188 @@ dialog:not([open]) {
     padding: 5px;
 }
 
-#form-poema label {
-    margin-top: 10px;
-    font-size: 0.9rem;
+    #form-poema label {
+        margin-top: 10px;
+        font-size: 0.9rem;
+    }
+
+    #inputTitulo,
+    #conteudo-poema {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 12px;
+        font-size: 0.9rem;
+        border-radius: 12px;
+    }
+
+    #conteudo-poema {
+        min-height: 150px;
+    }
+
+    .poema-btn {
+        width: 100%;
+        max-width: 100%;
+        padding: 12px;
+        margin: 10px auto 15px;
+        font-size: 0.9rem;
+    }
+
+    #preview {
+        width: min(200px, 100%);
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
+    }
+
+    #notebook-interface {
+        grid-template-columns: 1fr;
+        max-height: 75vh;
+    }
+
+    #notebook-sidebar {
+        border-right: none;
+        border-bottom: 1px solid rgba(0,0,0,.15);
+        max-height: 160px;
+    }
+
+    #notebook-main {
+        padding: 12px;
+    }
 }
 
-#inputTitulo,
-#conteudo-poema {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    padding: 12px;
-    font-size: 0.9rem;
-    border-radius: 12px;
+/* =========================================
+   NOTEBOOKS — TABLETS
+========================================= */
+
+@media screen and (max-width: 1000px) {
+
+    #notebook-dialog {
+        width: 98vw;
+        max-width: 98vw;
+        height: 96dvh;
+        max-height: 96dvh;
+    }
+
+    #notebook-interface {
+        grid-template-columns: 180px minmax(0, 1fr);
+    }
+
+    #notebook-document-content {
+        padding: 16px;
+    }
+
+    .notebook-toolbar {
+        gap: 5px;
+        padding: 8px;
+    }
+
 }
 
-#conteudo-poema {
-    min-height: 150px;
+
+/* =========================================
+   NOTEBOOKS — CELULARES
+========================================= */
+
+@media screen and (max-width: 767px) {
+
+    #notebook-dialog {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        padding: 6px;
+        border-radius: 0;
+    }
+
+    #notebook-interface {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        height: 100%;
+        min-height: 0;
+    }
+
+    #notebook-sidebar {
+        max-height: 120px;
+        overflow-y: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(0,0,0,.15);
+    }
+
+    #notebook-main {
+        min-height: 0;
+        padding: 8px;
+    }
+
+    #notebook-editor-area {
+        min-height: 0;
+    }
+
+    .notebook-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        max-height: 140px;
+        overflow-y: auto;
+        padding: 7px;
+    }
+
+    .notebook-toolbar button,
+    .notebook-toolbar select {
+        min-height: 36px;
+        padding: 5px 8px;
+    }
+
+    #notebook-document-content {
+        min-height: 0;
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    #notebook-document-content .notebook-image-wrapper {
+        max-width: 100%;
+    }
+
+    #notebook-document-content .notebook-image-resize {
+        width: 24px;
+        height: 24px;
+    }
+
 }
 
-.poema-btn {
-    width: 100%;
-    max-width: 100%;
-    padding: 12px;
-    margin: 10px auto 15px;
-    font-size: 0.9rem;
-}
 
-#preview {
-    width: min(200px, 100%);
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
-}
-}
+/* =========================================
+   NOTEBOOKS — CELULARES PEQUENOS
+========================================= */
 
+@media screen and (max-width: 480px) {
+
+    #notebook-main {
+        padding: 5px;
+    }
+
+    .notebook-toolbar {
+        max-height: 155px;
+        gap: 4px;
+        padding: 5px;
+    }
+
+    .notebook-toolbar button,
+    .notebook-toolbar select {
+        min-height: 32px;
+        padding: 4px 6px;
+        font-size: .8rem;
+    }
+
+    #notebook-document-content {
+        padding: 9px;
+        font-size: 14px;
+    }
+
+    #notebook-document-title {
+        font-size: 1.1rem;
+    }
+
+}
