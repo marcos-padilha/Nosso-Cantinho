@@ -1,4 +1,3 @@
-
 async function iniciarPagina() {
 
     // Verifica a autenticação e recupera o tema
@@ -12,3 +11,5 @@ async function iniciarPagina() {
 }
 
 iniciarPagina();
+
+

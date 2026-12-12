@@ -16,30 +16,6 @@
     width: 100vw;
 }
 
-body.tema-rosa .blur-bg {
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.156)),
-        url("../images/confetti-doodles\ \(1\).svg");
-}
-
-.blur-bg {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-
-    background-image:
-    linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.156)),
-    url("../images/confetti-doodles.svg");
-
-    background-position: center 40%;
-    background-size:cover;
-    background-repeat: no-repeat;
-
-    filter: blur(3px);
-    transform: scale(1);
-    pointer-events: none;
-}
-
 .first-content {
     padding: 2vh 0 5vh 0;
     align-items: center;
@@ -207,7 +183,7 @@ dialog:not([open]) {
     display: none;
 }
 
- #dialog-div {
+    #dialog-div {
     display: flex;
     flex-direction: column ;
     justify-content: center ;
@@ -217,13 +193,13 @@ dialog:not([open]) {
     overflow-y: auto;
     }
 
-#lista-poemas {
-    max-height: 45vh;
-    overflow-y: auto;
-    list-style: none;
-    padding: 10px;
-    margin: 0;
-}
+   #lista-poemas {
+        max-height: 45vh;
+        overflow-y: auto;
+        list-style: none;
+        padding: 10px;
+        margin: 0;
+    }
 
 #lista-poemas li {
     display: flex;
@@ -377,6 +353,10 @@ dialog:not([open]) {
     list-style: none;
 }
 
+#notebook-topic-list li {
+    margin-bottom: 10px;
+}
+
 #notebook-interface button {
     border: none;
     border-radius: 20px;
@@ -479,7 +459,6 @@ dialog:not([open]) {
     font-family: 'Nunito Sans', sans-serif;
 }
 
-
 #notebook-document-title {
     display: flex;
     justify-content: center;
@@ -540,7 +519,6 @@ dialog:not([open]) {
 }
 
 #notebook-document-content li {
-    padding-left: 5px;
     margin: 4px 0;
     line-height: 1.7;
 }
@@ -895,6 +873,189 @@ dialog:not([open]) {
         padding: 8px;
     }
 
+        #dialog-title {
+        font-size: 1.3rem;
+        text-align: center;
+    }
 
+    #dialog-div {
+        width: 100%;
+        height: auto;
+        max-height: 85dvh;
+        overflow-y: auto;
+    }
+
+    #lista-poemas {
+        max-height: 40vh;
+        padding: 5px;
+    }
+
+    #lista-poemas li {
+        padding: 12px 8px;
+        font-size: 0.95rem;
+    }
+
+    #form-poema {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #form-poema input,
+    #form-poema textarea {
+        width: 100%;
+        max-width: 100%;
+        padding: 10px;
+    }
+
+    #form-poema textarea {
+        min-height: 150px;
+    }
+
+    #poema-selecionado {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        width: 100%;
+        margin: 10px 0;
+        gap: 12px;
+        overflow-y: auto;
+    }
+
+    #poema-selecionado h3 {
+        font-size: 1.2rem;
+        overflow-wrap: anywhere;
+        text-align: center;
+    }
+
+    #poema-selecionado p {
+        text-align: center;
+        width: 100%;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        white-space: pre-wrap;
+        overflow-y: auto;
+    }
+
+    #poema-imagem {
+        border-radius: 10px;
+    }
+
+    #poema-selecionado img {
+        margin: 5px auto;
+        display: flex;
+        justify-content: center;
+        width: 90%;
+        max-width: 100%;
+        max-height: 40dvh;
+        height: auto;
+        object-fit: contain;
+        border-radius: 20px;
+    }
+
+    #voltar-poemas {
+        display: flex;
+        width: auto;
+        justify-content: center;
+        margin: 5px auto 15px;
+    }
+
+    #form-poema {
+        width: 100%;
+        max-width: 100%;
+        padding: 5px;
+    }
+
+    #form-poema label {
+        margin-top: 10px;
+        font-size: 0.9rem;
+    }
+
+    #inputTitulo,
+    #conteudo-poema {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 12px;
+        font-size: 0.9rem;
+        border-radius: 12px;
+    }
+
+    #conteudo-poema {
+        min-height: 150px;
+    }
+
+    .poema-btn {
+        width: 100%;
+        max-width: 100%;
+        padding: 12px;
+        margin: 10px auto 15px;
+        font-size: 0.9rem;
+    }
+
+    #preview {
+        width: min(200px, 100%);
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
+    }
+
+    .home {
+        margin-top: 35px;
+        width: 100%;
+        min-height: 100vh;
+        padding: 25px 15px;
+        gap: 25px;
+    }
+
+    
+
+
+    .blur-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        min-height: 100%;
+        background-position: center;
+        background-size: cover;
+        transform: scale(1.05);
+        overflow: hidden;
+    }
+
+    .first-content {
+        padding: 20px 0;
+    }
+
+    .first-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .first-content p {
+        font-size: 0.9rem;
+        padding: 7px 10px 0 0;
+    }
+
+    .cards-box {
+        width: 100%;
+        gap: 15px;
+    }
+
+    .cards-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .cards-container button {
+        min-height: 100px;
+        padding: 15px 8px;
+        font-size: 0.85rem;
+    }
+
+    .card .poemasBTN,
+    .card .poemasBTN:hover {
+        padding: 25px 10px;
+        font-size: 0.95rem;
+    }
 }
 
