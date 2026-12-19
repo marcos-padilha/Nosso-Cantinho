@@ -871,6 +871,77 @@
     border-radius: 13px;
 }
 
+
+/* ==========================================
+   PODCAST — ATALHOS NEXT STEPS
+========================================== */
+
+.podcast-next-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.podcast-next-steps > div {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    min-width: 0;
+    padding: 22px;
+
+    border: 1px solid rgba(87, 124, 139, 0.15);
+    border-radius: 17px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.92),
+        rgba(232, 241, 243, 0.82)
+    );
+
+    box-shadow: 0 6px 18px rgba(37, 69, 82, 0.055);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.podcast-next-steps > div:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 11px 24px rgba(37, 69, 82, 0.10);
+}
+
+.podcast-next-steps > div > span {
+    display: grid;
+    place-items: center;
+    flex: 0 0 46px;
+    height: 46px;
+
+    border-radius: 14px;
+    background: #e2edf0;
+    color: #527c8c;
+
+    font-size: 22px;
+}
+
+.podcast-next-steps strong {
+    display: block;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: #365562;
+    margin-bottom: 5px;
+}
+
+.podcast-next-steps small {
+    display: block;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #82949a;
+}
+
+
+
 /* Player compacto no celular */
 
 /* Spotify — ajuste exclusivo para celulares */
@@ -916,7 +987,7 @@
         border-radius: 13px;
         margin: 0;
     }
-    
+
     .menu {
         position: absolute;
     }
@@ -979,4 +1050,4 @@
             grid-template-columns: 1fr;
         }
     }
-
+}
