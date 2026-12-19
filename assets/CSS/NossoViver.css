@@ -626,6 +626,233 @@
     color: #8a9ba0;
 }
 
+
+/* =========================================
+   BIBLIOTECA BÍBLICA
+========================================= */
+
+.bible-section {
+    width: 100%;
+}
+
+.bible-heading {
+    margin-bottom: 38px;
+}
+
+.bible-heading h1 {
+    margin: 8px 0 12px;
+}
+
+.bible-heading > p:last-child {
+    max-width: 650px;
+    line-height: 1.7;
+}
+
+.bible-version-label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 28px;
+    padding: 16px 20px;
+    border-left: 3px solid var(--accent-color, #a58b64);
+    background: rgba(165, 139, 100, 0.07);
+}
+
+.bible-version-label span {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    opacity: 0.65;
+}
+
+.bible-version-label strong {
+    font-weight: 600;
+}
+
+.bible-navigation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.bible-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.bible-selector label {
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.bible-selector select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--border-color, rgba(0, 0, 0, 0.12));
+    border-radius: 8px;
+    background: var(--surface-color, #fff);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.bible-selector select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.bible-status {
+    padding: 18px;
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.bible-reading {
+    margin-top: 30px;
+    padding: clamp(22px, 4vw, 42px);
+    border: 1px solid var(--border-color, rgba(0, 0, 0, 0.1));
+    border-radius: 12px;
+    background: var(--surface-color, #fff);
+}
+
+.bible-reading-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-color, rgba(0, 0, 0, 0.1));
+}
+
+.bible-reading-header h2 {
+    margin: 8px 0 0;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 500;
+}
+
+.bible-reading-version {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: rgba(165, 139, 100, 0.12);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.bible-passage-content {
+    padding: 30px 0;
+    font-family: var(--font-reading, Georgia, serif);
+    font-size: 1.12rem;
+    line-height: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.bible-reading-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-color, rgba(0, 0, 0, 0.1));
+}
+
+.bible-reading-navigation button {
+    min-height: 42px;
+    padding: 0 18px;
+    border: 1px solid var(--border-color, rgba(0, 0, 0, 0.15));
+    border-radius: 7px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.bible-reading-navigation button:hover:not(:disabled) {
+    background: rgba(165, 139, 100, 0.1);
+}
+
+.bible-reading-navigation button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.bible-copyright {
+    margin: 24px 0 0;
+    font-size: 0.72rem;
+    line-height: 1.6;
+    opacity: 0.55;
+}
+
+@media (max-width: 600px) {
+    .bible-navigation {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .bible-reading {
+        padding: 20px 16px;
+    }
+
+    .bible-passage-content {
+        font-size: 1.03rem;
+        line-height: 1.9;
+    }
+
+    .bible-reading-navigation button {
+        padding: 0 12px;
+        font-size: 0.82rem;
+    }
+}
+
+
+/* YouVersion — apresentação oficial da leitura */
+
+.bible-passage-content[data-slot="yv-bible-renderer"] {
+    --yv-reader-font-family: Georgia, "Times New Roman", serif;
+    --yv-reader-font-size: 19px;
+    --yv-reader-line-height: 1.85;
+    --yv-reader-max-width: 75ch;
+
+    width: 100%;
+    margin: 0 auto;
+    overflow-wrap: anywhere;
+}
+
+.bible-passage-content[data-slot="yv-bible-renderer"] .yv-v {
+    line-height: inherit;
+}
+
+.bible-passage-content[data-slot="yv-bible-renderer"] .yv-vlbl {
+    display: inline;
+    margin-right: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 0.7em;
+    font-weight: 700;
+    opacity: 0.65;
+    vertical-align: super;
+}
+
+.bible-copyright {
+    margin-top: 24px;
+    font-size: 0.72rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    opacity: 0.65;
+}
+
+@media (max-width: 600px) {
+    .bible-passage-content[data-slot="yv-bible-renderer"] {
+        --yv-reader-font-size: 17px;
+        --yv-reader-line-height: 1.8;
+    }
+}
+
+
 /* ==========================================
    MENU MOBILE
 ========================================== */
@@ -795,20 +1022,6 @@
     margin-bottom: 28px;
 }
 
-.podcast-feature {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(300px, 1.2fr);
-    align-items: center;
-    gap: 28px;
-
-    padding: 28px;
-    border-radius: 19px;
-
-    background: rgba(255, 255, 255, 0.76);
-    border: 1px solid rgba(87, 124, 139, 0.13);
-    box-shadow: 0 7px 22px rgba(37, 69, 82, 0.06);
-}
-
 .podcast-feature-label {
     font-family: 'Nunito Sans', sans-serif;
     font-size: 10px;
@@ -855,9 +1068,122 @@
     transform: translateY(-2px);
 }
 
-.spotify-player-container {
+
+/* ==========================================
+   PODCASTS — FASE 2
+========================================== */
+
+.podcast-intro {
+    max-width: 700px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #71858d;
+    margin-bottom: 28px;
+}
+
+/* Episódio e player em coluna */
+
+.podcast-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+
     width: 100%;
+    min-width: 0;
+    padding: 28px;
+
+    box-sizing: border-box;
+    border-radius: 19px;
+
+    background: rgba(255, 255, 255, 0.76);
+    border: 1px solid rgba(87, 124, 139, 0.13);
+    box-shadow: 0 7px 22px rgba(37, 69, 82, 0.06);
+}
+
+/* Informações do episódio */
+
+.podcast-feature-info {
+    width: 100%;
+    min-width: 0;
+}
+
+.podcast-feature-label {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #7898a3;
+}
+
+.podcast-feature-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    line-height: 1.1;
+    color: #315363;
+    margin: 12px 0;
+}
+
+.podcast-feature-info p {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #71858d;
+}
+
+/* Capa do episódio */
+
+.podcast-episode-cover {
+    width: 100%;
+    max-width: 220px;
+    aspect-ratio: 1 / 1;
+    margin-top: 18px;
     overflow: hidden;
+    border-radius: 14px;
+}
+
+.podcast-episode-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Link externo */
+
+.spotify-external-link {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 12px;
+    padding: 11px 17px;
+
+    border-radius: 10px;
+    background: #1DB954;
+    color: #ffffff;
+
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.spotify-external-link:hover {
+    background: #169c46;
+    transform: translateY(-2px);
+}
+
+/* Player Spotify */
+
+.spotify-player-container {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    box-sizing: border-box;
     border-radius: 13px;
     background: #ffffff;
 }
@@ -865,10 +1191,137 @@
 .spotify-player-container iframe {
     display: block;
     width: 100%;
+    max-width: 100%;
     height: 352px;
-    min-height: 152px;
+
+    box-sizing: border-box;
     border: 0;
     border-radius: 13px;
+}
+
+
+/* ========================================
+   ROLETA DE EPISÓDIOS
+======================================== */
+
+.podcast-roulette {
+    margin-top: 48px;
+    padding: 32px;
+    border: 1px solid var(--border-color, #e5e0d8);
+    border-radius: 20px;
+    background: var(--surface-color, #faf9f6);
+}
+
+.podcast-roulette-header {
+    max-width: 600px;
+    margin-bottom: 28px;
+}
+
+.podcast-roulette-header h2 {
+    margin: 10px 0;
+    font-size: 1.7rem;
+}
+
+.podcast-roulette-header p {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--text-secondary, #777);
+}
+
+.podcast-roulette-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.podcast-roulette-display {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 620px;
+    min-height: 180px;
+    padding: 28px;
+    text-align: center;
+    border: 1px dashed var(--border-color, #d8d1c7);
+    border-radius: 16px;
+    background: var(--background-color, #fff);
+}
+
+.podcast-roulette-display > span {
+    color: var(--text-secondary, #888);
+    font-size: 0.95rem;
+}
+
+.podcast-roulette-button {
+    padding: 13px 28px;
+    border: none;
+    border-radius: 30px;
+    background: var(--primary-color, #78634f);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.podcast-roulette-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.podcast-roulette-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.podcast-roulette-result {
+    width: 100%;
+    max-width: 620px;
+    text-align: center;
+}
+
+.podcast-roulette-result h3 {
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.podcast-roulette-result p {
+    margin: 7px 0;
+    color: var(--text-secondary, #777);
+    line-height: 1.6;
+}
+
+
+/* Responsividade */
+
+@media (max-width: 760px) {
+    .podcast-feature {
+        width: 100%;
+        padding: 20px;
+        gap: 22px;
+    }
+
+    .podcast-feature-info h2 {
+        font-size: 29px;
+    }
+
+    .podcast-episode-cover {
+        max-width: 180px;
+    }
+
+    .spotify-player-container {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .spotify-player-container iframe {
+        width: 100%;
+        height: 352px;
+    }
 }
 
 
@@ -940,6 +1393,56 @@
     color: #82949a;
 }
 
+/* Animação da roleta */
+
+.podcast-roulette-result h3 {
+    animation: rouletteReveal 0.25s ease;
+}
+
+.podcast-roulette-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+@keyframes rouletteReveal {
+    from {
+        opacity: 0.4;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Capa e link do episódio sorteado */
+
+.podcast-roulette-cover {
+    display: block;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 22px;
+    border-radius: 14px;
+    object-fit: cover;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.10);
+}
+
+.podcast-roulette-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--primary-color, #78634f);
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.podcast-roulette-link:hover {
+    opacity: 0.7;
+    text-decoration: underline;
+}
+
 
 
 /* Player compacto no celular */
@@ -952,42 +1455,6 @@
 /* PODCAST — LAYOUT MOBILE SEM GRID */
 
 @media (max-width: 760px) {
-    .podcast-feature {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 20px;
-
-        width: 100%;
-        min-width: 0;
-        box-sizing: border-box;
-    }
-
-    .podcast-feature-info {
-        width: 100%;
-        min-width: 0;
-    }
-
-    .spotify-player-container {
-        display: block;
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
-        overflow: visible;
-        box-sizing: border-box;
-    }
-
-    .spotify-player-container iframe {
-        display: block;
-        width: 550px;
-        max-width: none;
-        min-width: 0;
-        height: 200px;
-        border: 0;
-        border-radius: 13px;
-        margin: 0;
-    }
-
     .menu {
         position: absolute;
     }
@@ -1045,9 +1512,4 @@
         color: #82949a;
     }
 
-    @media (max-width: 900px) {
-        .podcast-feature {
-            grid-template-columns: 1fr;
-        }
-    }
 }

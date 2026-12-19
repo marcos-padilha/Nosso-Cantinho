@@ -156,69 +156,170 @@
                 </div>
             </section>
 
-            <section class="content-section placeholder-section" id="section-podcasts" data-section-panel="podcasts" hidden>
+            <section class="content-section podcasts-section" id="section-podcasts" data-section-panel="podcasts" hidden>
                 <p class="eyebrow">APRENDER TAMBÉM É OUVIR</p>
                 <h1>Podcasts</h1>
 
                 <p class="podcast-intro">
-                    Um espaço para ouvir, aprender e conversar sobre aquilo que
-                    fortalece nossa fé e nosso conhecimento da Palavra.
+                    Um espaço para acompanhar o Teologia da Reforma,
+                    descobrir episódios e escolher juntos o que ouvir.
                 </p>
 
-                <div class="podcast-feature">
+                <article class="podcast-feature">
+
+                    <!-- INFORMAÇÕES DO EPISÓDIO -->
                     <div class="podcast-feature-info">
-                        <span class="podcast-feature-label">PREGAÇÕES</span>
-                        <h2>Teologia da Reforma</h2>
-                        <p>
-                            Pregações expositivas e reflexões bíblicas para
-                            crescermos juntos no conhecimento das Escrituras.
+                        <span class="podcast-feature-label">EPISÓDIO EM DESTAQUE</span>
+
+                        <div class="podcast-episode-cover">
+                            <img
+                                id="podcast-episode-cover"
+                                src="../assets/images/spotify-cover.png"
+                                alt="Capa do episódio"
+                            >
+                        </div>
+
+                        <h2 id="podcast-episode-title">Carregando episódio...</h2>
+
+                        <p id="podcast-episode-date" class="podcast-episode-date"></p>
+
+                        <p
+                            id="podcast-episode-description"
+                            class="podcast-episode-description"
+                        >
+                            Aguarde enquanto buscamos o episódio mais recente.
                         </p>
+
                         <a
+                            id="podcast-episode-link"
+                            class="spotify-external-link"
                             href="https://open.spotify.com/show/0SIvDrNg2i4PK3937GvQEP"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="spotify-external-link"
+                            hidden
                         >
-                            Abrir no Spotify ↗
+                            Abrir episódio
                         </a>
                     </div>
 
+                    <!-- PLAYER DO EPISÓDIO -->
                     <div class="spotify-player-container">
-                        <iframe
-                            title="Teologia da Reforma no Spotify"
-                            src="https://open.spotify.com/embed/show/0SIvDrNg2i4PK3937GvQEP?utm_source=generator&theme=0"
-                            width="100%"
-                            height="352"
-                            frameborder="0"
-                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                            loading="lazy"
-                        ></iframe>
-                    </div>
-                </div>
-
-                <div class="podcast-next-steps">
-                    <div>
-                        <span>♫</span>
-                        <div>
-                            <strong>Escolher um episódio</strong>
-                            <small>Um catálogo para encontrar o próximo estudo.</small>
-                        </div>
+                        <audio
+                            id="podcast-audio-player"
+                            controls
+                            preload="none"
+                        >
+                            Seu navegador não suporta a reprodução de áudio.
+                        </audio>
                     </div>
 
-                    <div>
-                        <span>✧</span>
-                        <div>
-                            <strong>Deixar a escolha para a roleta</strong>
-                            <small>Uma maneira diferente de descobrir mensagens.</small>
-                        </div>
+                    <p id="podcast-status" class="podcast-status" aria-live="polite"></p>
+
+                </article>
+
+                <!-- ROLETA DE EPISÓDIOS -->
+                <section class="podcast-roulette" aria-labelledby="podcast-roulette-title">
+
+                    <div class="podcast-roulette-header">
+                        <span class="podcast-feature-label">ESCOLHA ALEATÓRIA</span>
+                        <h2 id="podcast-roulette-title">Roleta de episódios</h2>
+                        <p>
+                            Sem saber o que ouvir? Deixe a roleta escolher
+                            um episódio para vocês.
+                        </p>
                     </div>
+
+                    <div class="podcast-roulette-content">
+
+                        <button
+                            type="button"
+                            class="podcast-roulette-button"
+                            id="podcast-roulette-button"
+                            disabled
+                        >
+                            Sortear episódio
+                        </button>
+
+                        <div
+                            class="podcast-roulette-result"
+                            id="podcast-roulette-result"
+                            aria-live="polite"
+                        ></div>
+
+                    </div>
+
+                </section>
+
+            </section>
+            
+
+            <section class="content-section bible-section"
+                id="section-biblia"
+                data-section-panel="biblia"
+                hidden>
+
+                <div class="bible-heading">
+                    <p class="eyebrow">A PALAVRA COMO FUNDAMENTO</p>
+                    <h1>Bíblia</h1>
+                    <p>
+                        Percorram as Escrituras, descubram seus ensinamentos
+                        e construam juntos uma caminhada de conhecimento.
+                    </p>
                 </div>
+
+                <div class="bible-version-label">
+                    <span>VERSÃO ATUAL</span>
+                    <strong>Nova Versão Internacional (NVI)</strong>
+                </div>
+
+                <div class="bible-navigation">
+
+                    <div class="bible-selector">
+                        <label for="bible-book-select">Livro bíblico</label>
+                        <select id="bible-book-select" disabled>
+                            <option value="">Carregando livros...</option>
+                        </select>
+                    </div>
+
+                    <div class="bible-selector">
+                        <label for="bible-chapter-select">Capítulo</label>
+                        <select id="bible-chapter-select" disabled>
+                            <option value="">Selecione um livro</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div id="bible-status" class="bible-status" aria-live="polite">
+                    Preparando a biblioteca bíblica...
+                </div>
+
+                <article id="bible-reading" class="bible-reading" hidden>
+
+                    <div class="bible-reading-header">
+                        <div>
+                            <span class="eyebrow">LEITURA BÍBLICA</span>
+                            <h2 id="bible-passage-title"></h2>
+                        </div>
+                        <span class="bible-reading-version">NVI</span>
+                    </div>
+
+                    <div id="bible-passage-content" class="bible-passage-content"></div>
+                        <p id="bible-attribution" class="bible-copyright"></p>
+                    <div class="bible-reading-navigation">
+                        <button type="button" id="bible-previous-button" disabled>
+                            ← Anterior
+                        </button>
+
+                        <button type="button" id="bible-next-button" disabled>
+                            Próximo →
+                        </button>
+                    </div>
+
+                </article>
+
             </section>
-            <section class="content-section placeholder-section" id="section-biblia" data-section-panel="biblia" hidden>
-                <p class="eyebrow">A PALAVRA COMO FUNDAMENTO</p><h1>Bíblia</h1>
-                <p>Uma biblioteca para percorrer as Escrituras, livro por livro, capítulo por capítulo.</p>
-                <div class="coming-soon-note"><span>▤</span><div><strong>A biblioteca bíblica será construída nesta etapa.</strong><small>Fase 3 — Fonte, livros, capítulos e versículos.</small></div></div>
-            </section>
+
             <section class="content-section placeholder-section" id="section-conexoes" data-section-panel="conexoes" hidden>
                 <p class="eyebrow">AS ESCRITURAS EM DIÁLOGO</p><h1>Conexões bíblicas</h1>
                 <p>Um lugar para investigar referências cruzadas e registrar relações que descobrirmos durante os estudos.</p>
