@@ -96,7 +96,7 @@ dialog {
     margin: 1vh 1vw 0 0;
 }
 
-#close-dialog, #close-notebook-dialog:hover {
+#close-dialog:hover, #close-notebook-dialog:hover {
     background-color: rgba(0, 0, 0, 0.3);
     border-radius:100px;
 }
@@ -1059,3 +1059,77 @@ dialog:not([open]) {
     }
 }
 
+
+
+/* Ações discretas de edição e exclusão */
+.notebook-topic-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#notebook-topic-list .notebook-topic-open {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+#notebook-interface .notebook-item-delete,
+.poem-actions button,
+.memory-actions button {
+    flex: 0 0 auto;
+    width: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 5px;
+    border: 1px solid rgba(0, 0, 0, .12);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .65);
+    cursor: pointer;
+}
+
+#notebook-interface .notebook-item-delete:hover,
+.poem-actions button:hover,
+.memory-actions button:hover {
+    background: rgba(180, 65, 65, .14);
+}
+
+.notebook-subtopic-card {
+    width: 100%;
+}
+
+.notebook-subtopic-card .notebook-subtopic-open {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    background: transparent;
+}
+
+#lista-poemas li {
+    display: flex;
+    align-items: center;
+}
+
+#lista-poemas .poema-list-open {
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.poem-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 12px 0 20px;
+}
+
+.remove-image-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .9rem;
+}

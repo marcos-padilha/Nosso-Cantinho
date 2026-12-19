@@ -103,9 +103,13 @@
                     </label>
 
                     <input type="file" id="imagem-poema" accept="image/*">
+                    <label class="remove-image-option">
+                        <input type="checkbox" id="remover-imagem-poema">
+                        Remover imagem atual
+                    </label>
                     <img id="preview" alt="">
 
-                    <button type="submit" class="poema-btn">
+                    <button type="submit" id="form-poema-submit" class="poema-btn">
                         Salvar poema
                     </button>
                 </form>
@@ -119,6 +123,10 @@
                     <h3 id="poema-titulo"></h3>
                     <img id="poema-imagem" alt="">
                     <p id="poema-texto"></p>
+                    <div class="poem-actions">
+                        <button type="button" id="editar-poema" title="Editar poema" aria-label="Editar poema">✏️</button>
+                        <button type="button" id="excluir-poema" title="Excluir poema" aria-label="Excluir poema">🗑️</button>
+                    </div>
                 </section>
             </div>
         </dialog>

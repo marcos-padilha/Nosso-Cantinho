@@ -54,6 +54,8 @@ let selectedSubtopic = null;
 let currentNotebookDocument = null;
 let notebookSaveTimer = null;
 let notebookSaveVersion = 0;
+let poemaEmEdicao = null;
+let poemaSelecionadoAtual = null;
 
 cardsBox.addEventListener("click", async function(event) {
     const button = event.target.closest("button[data-section]");
@@ -190,25 +192,25 @@ function criarListaPoemas(poemas) {
     poemas.forEach(poema => {
         const li = document.createElement("li");
 
-        li.textContent = poema.title;
-        li.addEventListener("click", () => {
-            exibirPoema(
-                poema,
-                poemaTitulo,
-                poemaTexto,
-                poemaImagem
-            );
-
+        const abrir = document.createElement("button");
+        abrir.type = "button";
+        abrir.className = "poema-list-open";
+        abrir.textContent = poema.title;
+        abrir.addEventListener("click", () => {
+            poemaSelecionadoAtual = poema;
+            exibirPoema(poema, poemaTitulo, poemaTexto, poemaImagem);
             listaPoemas.style.display = "none";
             poemaSelecionado.style.display = "block";
         });
 
+        li.append(abrir);
         listaPoemas.append(li);
     });
 }
 
 // 13 - ABRIR COLEÇÃO DE POEMAS
 async function abrirColecaoPoemas() {
+    poemaSelecionadoAtual = null;
     dialogDate.style.display = "none";
     adicionarPoemaBtn.style.display = "block";
     formularioPoema.style.display = "none";
@@ -229,7 +231,14 @@ async function abrirColecaoPoemas() {
 
 if (adicionarPoemaBtn && formularioPoema) {
     adicionarPoemaBtn.addEventListener("click", () => {
-    adicionarPoemaBtn.style.display = "none";        listaPoemas.style.display = "none";
+        poemaEmEdicao = null;
+        formularioPoema.reset();
+        document.getElementById("preview").removeAttribute("src");
+        document.getElementById("preview").style.display = "none";
+        document.getElementById("form-poema-submit").textContent = "Salvar poema";
+        document.getElementById("remover-imagem-poema").checked = false;
+        adicionarPoemaBtn.style.display = "none";
+        listaPoemas.style.display = "none";
         poemaSelecionado.style.display = "none";
         formularioPoema.style.display = "block";
     });
@@ -240,16 +249,63 @@ formularioPoema.addEventListener("submit", async function(event) {
 
     const titulo = document.getElementById("inputTitulo").value.trim();
     const conteudo = document.getElementById("conteudo-poema").value.trim();
-    const imagem = document.getElementById("imagem-poema").files[0];
+    const arquivoImagem = document.getElementById("imagem-poema").files[0];
+    const removerImagem = document.getElementById("remover-imagem-poema").checked;
 
-    const poema = await adicionarPoema(titulo, conteudo, imagem);
+    try {
+        if (poemaEmEdicao) {
+            const imagem = await prepararImagem(arquivoImagem);
+            await requisicao("update-poem", {
+                id: poemaEmEdicao.id,
+                title: titulo,
+                content: conteudo,
+                image: imagem.image,
+                image_type: imagem.image_type,
+                remove_image: removerImagem
+            });
+            alert("Poema atualizado com sucesso!");
+        } else {
+            const poema = await adicionarPoema(titulo, conteudo, arquivoImagem);
+            if (!poema) return;
+        }
 
-    if (!poema) return;
+        poemaEmEdicao = null;
+        formularioPoema.reset();
+        formularioPoema.style.display = "none";
+        await abrirColecaoPoemas();
+    } catch (erro) {
+        console.error("Erro ao salvar poema:", erro);
+        alert("Não foi possível salvar o poema: " + erro.message);
+    }
+});
 
-    formularioPoema.reset();
-    formularioPoema.style.display = "none";
+document.getElementById("editar-poema").addEventListener("click", () => {
+    if (!poemaSelecionadoAtual) return;
+    poemaEmEdicao = poemaSelecionadoAtual;
+    document.getElementById("inputTitulo").value = poemaEmEdicao.title || "";
+    document.getElementById("conteudo-poema").value = poemaEmEdicao.content || "";
+    document.getElementById("imagem-poema").value = "";
+    document.getElementById("remover-imagem-poema").checked = false;
+    document.getElementById("preview").src = poemaEmEdicao.image_url || "";
+    document.getElementById("preview").style.display = poemaEmEdicao.image_url ? "block" : "none";
+    document.getElementById("form-poema-submit").textContent = "Salvar alterações";
+    poemaSelecionado.style.display = "none";
+    formularioPoema.style.display = "block";
+});
 
-    await abrirColecaoPoemas();
+document.getElementById("excluir-poema").addEventListener("click", async () => {
+    if (!poemaSelecionadoAtual) return;
+    if (!confirm(`Deseja excluir o poema "${poemaSelecionadoAtual.title}"? Esta ação não poderá ser desfeita.`)) return;
+
+    try {
+        await requisicao("delete-poem", { id: poemaSelecionadoAtual.id });
+        poemaSelecionadoAtual = null;
+        alert("Poema excluído com sucesso!");
+        await abrirColecaoPoemas();
+    } catch (erro) {
+        console.error("Erro ao excluir poema:", erro);
+        alert("Não foi possível excluir o poema: " + erro.message);
+    }
 });
 
 async function iniciarHome() {
@@ -280,6 +336,7 @@ imagemPoema.addEventListener("change", function() {
 
 voltarFormularioBtn.addEventListener("click", async () => {
 
+    poemaEmEdicao = null;
     formularioPoema.style.display = "none";
 
     formularioPoema.reset();
@@ -345,16 +402,23 @@ async function carregarTemasNotebook() {
 
         resultado.topics.forEach(topic => {
             const li = document.createElement("li");
+            li.className = "notebook-topic-row";
 
             const button = document.createElement("button");
             button.type = "button";
+            button.className = "notebook-topic-open";
             button.textContent = topic.name;
+            button.addEventListener("click", () => selecionarTema(topic));
 
-            button.addEventListener("click", () => {
-                selecionarTema(topic);
-            });
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "notebook-item-delete";
+            deleteButton.title = `Excluir tema ${topic.name}`;
+            deleteButton.setAttribute("aria-label", `Excluir tema ${topic.name}`);
+            deleteButton.textContent = "🗑";
+            deleteButton.addEventListener("click", () => excluirTema(topic));
 
-            li.appendChild(button);
+            li.append(button, deleteButton);
             topicList.appendChild(li);
         });
 
@@ -363,6 +427,39 @@ async function carregarTemasNotebook() {
         alert("Não foi possível carregar os temas.");
     }
 }
+
+// Excluir tema sem remover silenciosamente cadernos dependentes.
+async function excluirTema(topic) {
+    try {
+        const resultado = await requisicao("list-subtopics", {
+            notebook_owner: notebookOwner,
+            topic_id: topic.id
+        });
+        const dependentes = resultado.subtopics || [];
+        if (dependentes.length) {
+            alert(`O tema "${topic.name}" possui ${dependentes.length} caderno(s) vinculado(s). Nenhum dado foi excluído. Mova ou exclua os cadernos primeiro.`);
+            return;
+        }
+        if (!confirm(`Deseja excluir o tema "${topic.name}"? Esta ação não poderá ser desfeita.`)) return;
+
+        await requisicao("delete-topic", { notebook_owner: notebookOwner, id: topic.id });
+
+        if (selectedTopic?.id === topic.id) {
+            selectedTopic = null;
+            selectedSubtopic = null;
+            currentNotebookDocument = null;
+            notebookSubtopics.hidden = true;
+            notebookEditorArea.hidden = true;
+            notebookEmpty.hidden = false;
+        }
+        await carregarTemasNotebook();
+        alert("Tema excluído com sucesso!");
+    } catch (erro) {
+        console.error("Erro ao excluir tema:", erro);
+        alert("Não foi possível excluir o tema: " + erro.message);
+    }
+}
+
 
 // Abrir o tema selecionado
 
@@ -539,22 +636,85 @@ async function carregarSubtemas(topicId) {
         }
 
         subtemas.forEach(subtopic => {
-            const card = document.createElement("button");
-
-            card.type = "button";
+            const card = document.createElement("div");
             card.className = "notebook-subtopic-card";
-            card.textContent = subtopic.name;
 
-            card.addEventListener("click", async () => {
-                await abrirCadernoSubtema(subtopic);
-            });
+            const openButton = document.createElement("button");
+            openButton.type = "button";
+            openButton.className = "notebook-subtopic-open";
+            openButton.textContent = subtopic.name;
+            openButton.addEventListener("click", async () => abrirCadernoSubtema(subtopic));
 
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "notebook-item-delete";
+            deleteButton.title = `Excluir caderno ${subtopic.name}`;
+            deleteButton.setAttribute("aria-label", `Excluir caderno ${subtopic.name}`);
+            deleteButton.textContent = "🗑";
+            deleteButton.addEventListener("click", () => excluirSubtema(subtopic));
+
+            card.append(openButton, deleteButton);
             subtopicList.appendChild(card);
         });
 
     } catch (erro) {
         console.error("Erro ao carregar subtemas:", erro);
         alert("Não foi possível carregar os subtemas.");
+    }
+}
+
+
+// Excluir subtema somente quando não houver documentos vinculados.
+async function excluirSubtema(subtopic) {
+    try {
+        const resultado = await requisicao("list-documents", {
+            notebook_owner: notebookOwner,
+            subtopic_id: subtopic.id
+        });
+        const documentos = resultado.documents || [];
+        let possuiConteudo = false;
+
+        for (const documento of documentos) {
+            const detalhe = await requisicao("get-document", {
+                notebook_owner: notebookOwner,
+                id: documento.id
+            });
+            const html = String(detalhe.document?.content_html || "");
+            const texto = html
+                .replace(/<img\b[^>]*>/gi, " [imagem] ")
+                .replace(/<[^>]*>/g, " ")
+                .replace(/&nbsp;|&#160;/gi, " ")
+                .trim();
+
+            if (texto.length > 0) {
+                possuiConteudo = true;
+                break;
+            }
+        }
+
+        if (possuiConteudo) {
+            alert(`O caderno "${subtopic.name}" possui textos ou imagens vinculados. Nenhum dado foi excluído. Remova ou mova esses conteúdos primeiro.`);
+            return;
+        }
+
+        const avisoDocumentoVazio = documentos.length
+            ? ` O caderno possui ${documentos.length} documento(s) vazio(s), que serão removidos junto com ele.`
+            : "";
+
+        if (!confirm(`Deseja excluir o caderno "${subtopic.name}"?${avisoDocumentoVazio} Esta ação não poderá ser desfeita.`)) return;
+
+        await requisicao("delete-subtopic", { notebook_owner: notebookOwner, id: subtopic.id });
+
+        if (selectedSubtopic?.id === subtopic.id) {
+            selectedSubtopic = null;
+            currentNotebookDocument = null;
+            notebookEditorArea.hidden = true;
+        }
+        await carregarSubtemas(selectedTopic.id);
+        alert("Caderno excluído com sucesso!");
+    } catch (erro) {
+        console.error("Erro ao excluir caderno:", erro);
+        alert("Não foi possível excluir o caderno: " + erro.message);
     }
 }
 

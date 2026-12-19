@@ -1,0 +1,982 @@
+
+/* ==========================================
+   NOSSO VIVER EM DEUS
+   FASE 1 — IDENTIDADE VISUAL
+========================================== */
+
+.viver-page {
+    min-height: 100vh;
+}
+
+/* Área geral: respeita o menu global */
+.viver-layout {
+    position: relative;
+    z-index: 1;
+
+    display: grid;
+    grid-template-columns: 265px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 24px;
+
+    width: calc(100% - 64px);
+    max-width: 1700px;
+    margin: 0 auto;
+
+    /* O menu global permanece intacto */
+    padding-top: 116px;
+    padding-bottom: 35px;
+
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.viver-sidebar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 650px;
+    padding: 28px 20px;
+
+    border-radius: 22px;
+    background: rgba(239, 244, 245, 0.83);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow: 0 12px 35px rgba(13, 39, 51, 0.12);
+    box-sizing: border-box;
+}
+
+.sidebar-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.sidebar-mark {
+    color: #557f91;
+    font-size: 23px;
+    margin-top: 3px;
+}
+
+.eyebrow {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #64808a;
+    margin: 0 0 8px;
+}
+
+.sidebar-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    line-height: 1.02;
+    font-weight: 700;
+    color: #263f4a;
+    margin: 0;
+}
+
+.sidebar-label {
+    margin: 27px 0 12px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    color: #71858c;
+}
+
+/* Navegação lateral */
+
+.section-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.section-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 13px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    background: transparent;
+    color: #334b55;
+
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.section-link:hover {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(255, 255, 255, 0.8);
+    transform: translateX(3px);
+}
+
+.section-link.active {
+    background: #ffffff;
+    color: #315b70;
+    border-color: rgba(49, 91, 112, 0.12);
+    box-shadow: 0 4px 13px rgba(36, 68, 82, 0.08);
+    font-weight: 800;
+}
+
+.nav-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 23px;
+    font-size: 17px;
+    color: #648797;
+}
+
+.sidebar-note {
+    margin-top: auto;
+    padding-top: 35px;
+    color: #58717b;
+}
+
+.sidebar-note > span {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    line-height: 1;
+}
+
+.sidebar-note p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0;
+}
+
+/* ==========================================
+   PÁGINA INTERNA
+========================================== */
+
+.viver-main {
+    min-width: 0;
+    min-height: 650px;
+
+    padding: 38px 42px 25px;
+
+    border-radius: 24px;
+    background: rgba(241, 246, 247, 0.89);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow: 0 15px 45px rgba(13, 39, 51, 0.15);
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   INÍCIO
+========================================== */
+
+.welcome-block {
+    margin-bottom: 25px;
+}
+
+.welcome-block h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 51px);
+    line-height: 1.05;
+    color: #294956;
+    margin: 0 0 10px;
+}
+
+.welcome-block h1 span {
+    color: #789eaa;
+}
+
+.welcome-description {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #647b83;
+    margin: 0;
+}
+
+/* Versículo principal */
+
+.scripture-banner {
+    position: relative;
+    overflow: hidden;
+
+    padding: 27px 30px;
+    margin-bottom: 34px;
+
+    border-radius: 17px;
+    background: linear-gradient(120deg, #315b70, #47798a);
+
+    color: #ffffff;
+    box-shadow: 0 9px 22px rgba(39, 78, 94, 0.16);
+}
+
+.scripture-decoration {
+    position: absolute;
+    top: 10px;
+    right: 22px;
+    font-size: 55px;
+    color: rgba(255, 255, 255, 0.13);
+}
+
+.scripture-label {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #d4e5e9;
+    margin: 0 0 12px;
+}
+
+.scripture-banner blockquote {
+    position: relative;
+    z-index: 1;
+
+    max-width: 750px;
+    margin: 0;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 2vw, 26px);
+    line-height: 1.35;
+    color: #ffffff;
+}
+
+.scripture-reference {
+    margin: 12px 0 0;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #d4e5e9;
+}
+
+/* Títulos das áreas */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: #294956;
+    margin: 0;
+}
+
+.section-heading-note {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    color: #7b9097;
+    margin: 0 0 5px;
+}
+
+/* ==========================================
+   CARDS DE NAVEGAÇÃO
+========================================== */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.feature-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    min-height: 155px;
+    padding: 20px;
+
+    border: 1px solid rgba(87, 124, 139, 0.12);
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.78);
+    color: #36515c;
+
+    text-align: left;
+    cursor: pointer;
+
+    box-shadow: 0 5px 16px rgba(37, 69, 82, 0.045);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    background: #ffffff;
+    box-shadow: 0 11px 24px rgba(37, 69, 82, 0.10);
+}
+
+.feature-icon {
+    display: grid;
+    place-items: center;
+
+    width: 37px;
+    height: 37px;
+    margin-bottom: 13px;
+
+    border-radius: 11px;
+    background: #e8f0f2;
+
+    color: #477486;
+    font-size: 19px;
+}
+
+.feature-title {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: #315363;
+    margin-bottom: 6px;
+}
+
+.feature-description {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 11px;
+    line-height: 1.55;
+    color: #778b92;
+    padding-right: 8px;
+}
+
+.feature-arrow {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    color: #83a2ac;
+    font-size: 17px;
+}
+
+/* Variações discretas dos cards */
+
+.feature-card-podcast .feature-icon {
+    background: #edf0f7;
+    color: #697a9a;
+}
+
+.feature-card-bible .feature-icon {
+    background: #e8f1ed;
+    color: #5d8874;
+}
+
+.feature-card-connections .feature-icon {
+    background: #f0edf5;
+    color: #89739d;
+}
+
+.feature-card-studies .feature-icon {
+    background: #f4efe7;
+    color: #a1845d;
+}
+
+.feature-card-sharing .feature-icon {
+    background: #f4ebed;
+    color: #a57682;
+}
+
+.feature-card-prayer .feature-icon {
+    background: #eaf0f4;
+    color: #66889c;
+}
+
+/* ==========================================
+   CARDS INFERIORES
+========================================== */
+
+.home-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.daily-verse-card,
+.reflection-card {
+    min-width: 0;
+    padding: 23px;
+
+    border-radius: 16px;
+    border: 1px solid rgba(87, 124, 139, 0.12);
+
+    background: rgba(255, 255, 255, 0.73);
+    box-sizing: border-box;
+}
+
+.card-topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #7698a4;
+}
+
+.card-topline > span:last-child {
+    font-size: 17px;
+}
+
+.daily-verse-card h2,
+.reflection-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    line-height: 1.15;
+    color: #315363;
+    margin: 12px 0;
+}
+
+.daily-verse-card blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.35;
+    color: #536e79;
+    margin: 0;
+}
+
+.daily-verse-reference {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    color: #7896a0;
+    margin: 8px 0 13px;
+}
+
+.muted-note {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #83949a;
+    margin: 0 0 15px;
+}
+
+.text-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 14px;
+
+    border: 1px solid rgba(49, 91, 112, 0.17);
+    border-radius: 9px;
+
+    background: #eaf1f3;
+    color: #315b70;
+
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.text-action:hover {
+    background: #315b70;
+    color: #ffffff;
+}
+
+.reflection-symbol {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 35px;
+    line-height: 1;
+    color: #8caab2;
+    margin-bottom: 8px;
+}
+
+.reflection-card > p:not(.eyebrow) {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #71858d;
+}
+
+.reflection-signature {
+    display: block;
+    margin-top: 15px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: #527887;
+}
+
+/* ==========================================
+   OUTRAS SEÇÕES
+========================================== */
+
+.content-section {
+    animation: viverAppear 0.25s ease;
+}
+
+.content-section[hidden] {
+    display: none !important;
+}
+
+.placeholder-section {
+    min-height: 450px;
+    padding: 15px 0;
+}
+
+.placeholder-section h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 43px;
+    color: #294956;
+    margin: 0 0 12px;
+}
+
+.placeholder-section > p:not(.eyebrow) {
+    max-width: 700px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #71858d;
+}
+
+.coming-soon-note {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+
+    max-width: 650px;
+    margin-top: 35px;
+    padding: 22px;
+
+    border: 1px solid rgba(87, 124, 139, 0.13);
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0.76);
+}
+
+.coming-soon-note > span {
+    display: grid;
+    place-items: center;
+    flex: 0 0 43px;
+    height: 43px;
+
+    border-radius: 12px;
+    background: #e8f0f2;
+    color: #527c8c;
+    font-size: 22px;
+}
+
+.coming-soon-note strong {
+    display: block;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    color: #365562;
+}
+
+.coming-soon-note small {
+    display: block;
+    margin-top: 5px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 11px;
+    color: #82949a;
+}
+
+@keyframes viverAppear {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   RODAPÉ
+========================================== */
+
+.viver-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 35px;
+    padding-top: 17px;
+
+    border-top: 1px solid rgba(87, 124, 139, 0.15);
+
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 10px;
+    color: #8a9ba0;
+}
+
+/* ==========================================
+   MENU MOBILE
+========================================== */
+
+.mobile-header {
+    display: none;
+}
+
+.mobile-sidebar-backdrop {
+    display: none;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 1150px) {
+    .viver-layout {
+        grid-template-columns: 235px minmax(0, 1fr);
+        gap: 18px;
+        width: calc(100% - 40px);
+    }
+
+    .viver-main {
+        padding: 30px 25px 22px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .viver-layout {
+        display: block;
+        width: calc(100% - 28px);
+        padding-top: 105px;
+    }
+
+    .viver-sidebar {
+        position: fixed;
+        top: 48px;
+        left: 0;
+        z-index: 1001;
+
+        width: min(300px, 85vw);
+        height: calc(100dvh - 48px);
+        overflow-y: auto;
+        border-radius: 0 20px 20px 0;
+
+        transform: translateX(-105%);
+        transition: transform 0.3s ease;
+    }
+
+    .viver-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .viver-main {
+        min-height: 600px;
+        padding: 23px 18px;
+        border-radius: 19px;
+    }
+
+    .mobile-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+
+        margin-bottom: 22px;
+
+        font-family: 'Nunito Sans', sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        color: #315b70;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+
+        width: 39px;
+        height: 39px;
+        padding: 9px;
+
+        border: 1px solid rgba(49, 91, 112, 0.14);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.8);
+        cursor: pointer;
+    }
+
+    .mobile-menu-toggle span {
+        display: block;
+        width: 19px;
+        height: 2px;
+        border-radius: 3px;
+        background: #315b70;
+    }
+
+    .mobile-header-mark {
+        color: #789eaa;
+        font-size: 20px;
+    }
+
+    .mobile-sidebar-backdrop.active {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(20, 39, 47, 0.4);
+    }
+
+    .home-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .viver-footer {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .viver-layout {
+        width: calc(100% - 20px);
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        min-height: 135px;
+    }
+
+    .scripture-banner {
+        padding: 23px 20px;
+    }
+
+    .welcome-block h1 {
+        font-size: 36px;
+    }
+
+    .placeholder-section h1 {
+        font-size: 36px;
+    }
+}
+
+
+/* ==========================================
+   PODCASTS — FASE 2
+========================================== */
+
+.podcast-intro {
+    max-width: 700px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #71858d;
+    margin-bottom: 28px;
+}
+
+.podcast-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(300px, 1.2fr);
+    align-items: center;
+    gap: 28px;
+
+    padding: 28px;
+    border-radius: 19px;
+
+    background: rgba(255, 255, 255, 0.76);
+    border: 1px solid rgba(87, 124, 139, 0.13);
+    box-shadow: 0 7px 22px rgba(37, 69, 82, 0.06);
+}
+
+.podcast-feature-label {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #7898a3;
+}
+
+.podcast-feature-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    line-height: 1.1;
+    color: #315363;
+    margin: 12px 0;
+}
+
+.podcast-feature-info p {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #71858d;
+}
+
+.spotify-external-link {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 12px;
+    padding: 11px 17px;
+
+    border-radius: 10px;
+    background: #1DB954;
+    color: #ffffff;
+
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.spotify-external-link:hover {
+    background: #169c46;
+    transform: translateY(-2px);
+}
+
+.spotify-player-container {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #ffffff;
+}
+
+.spotify-player-container iframe {
+    display: block;
+    width: 100%;
+    height: 352px;
+    min-height: 152px;
+    border: 0;
+    border-radius: 13px;
+}
+
+/* Player compacto no celular */
+
+/* Spotify — ajuste exclusivo para celulares */
+
+/* PODCAST — LAYOUT MOBILE SEM GRID */
+
+
+/* PODCAST — LAYOUT MOBILE SEM GRID */
+
+@media (max-width: 760px) {
+    .podcast-feature {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .podcast-feature-info {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .spotify-player-container {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        overflow: visible;
+        box-sizing: border-box;
+    }
+
+    .spotify-player-container iframe {
+        display: block;
+        width: 550px;
+        max-width: none;
+        min-width: 0;
+        height: 200px;
+        border: 0;
+        border-radius: 13px;
+        margin: 0;
+    }
+    
+    .menu {
+        position: absolute;
+    }
+
+    html,
+    body.viver-page {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .podcast-next-steps {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .podcast-next-steps > div {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 19px;
+
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(87, 124, 139, 0.12);
+    }
+
+    .podcast-next-steps > div > span {
+        display: grid;
+        place-items: center;
+        flex: 0 0 40px;
+        height: 40px;
+
+        border-radius: 11px;
+        background: #e8f0f2;
+        color: #527c8c;
+        font-size: 20px;
+    }
+
+    .podcast-next-steps strong {
+        display: block;
+        font-family: 'Nunito Sans', sans-serif;
+        font-size: 12px;
+        color: #365562;
+    }
+
+    .podcast-next-steps small {
+        display: block;
+        margin-top: 4px;
+        font-family: 'Nunito Sans', sans-serif;
+        font-size: 10px;
+        line-height: 1.5;
+        color: #82949a;
+    }
+
+    @media (max-width: 900px) {
+        .podcast-feature {
+            grid-template-columns: 1fr;
+        }
+    }
+

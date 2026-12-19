@@ -43,8 +43,13 @@
                     <label for="img" class="new-img"><img src="../assets/images/camera-circle.svg" alt="imagem"></label>
                     <input class="new-image" type="file" accept="image/*" id="img">
                     <img id="preview" alt="">
+                    <label class="remove-image-option">
+                        <input type="checkbox" id="remover-imagem-memoria">
+                        Remover imagem atual
+                    </label>
 
-                    <button type="submit" class=btn-data id="btn-data"> Adicionar </button>
+                    <button type="submit" class="btn-data" id="btn-data">Adicionar</button>
+                    <button type="button" class="btn-data" id="cancelar-edicao-memoria" hidden>Cancelar edição</button>
                 </form>
             </div>
 

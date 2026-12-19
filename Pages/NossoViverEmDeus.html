@@ -3,31 +3,250 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/assets/CSS/global.css">
-    <link rel="stylesheet" href="/assets/CSS/NossoViver.css">
-    <title>Nosso cantinho</title>
+    <meta name="theme-color" content="#315b70">
+    <title>Nosso Viver em Deus | Nosso Cantinho</title>
+    <link rel="stylesheet" href="../assets/CSS/global.css">
+    <link rel="stylesheet" href="../assets/CSS/NossoViver.css">
 </head>
-
-<body>
-
+<body class="viver-page">
     <menu class="menu">
-
-
         <ul>
-            <li><a href="../index.html">☕︎</a></li>
-            <li><a href="../Pages/NossaHistoria.html">Nossa História</a></li>
-            <li><a href="../Pages/NossoViverEmDeus.html">Nosso Viver em Deus</a></li>
-            <li><a href="../Pages/SonhosViagens.html">Sonhos e Viagens</a></li>
-            <li><a href="../Pages/NossoFuturo.html">Nosso Futuro</a></li>
-            <li><a href="../Pages/MetasProfissionais.html">Metas Profissionais</a></li>
-            <li><a href="../Pages/MetasPessoais.html">Metas Pessoais</a></li>
+            <li><a href="../index.html" aria-label="Página inicial">☕︎</a></li>
+            <li><a href="NossaHistoria.html">Nossa História</a></li>
+            <li><a href="NossoViverEmDeus.html" aria-current="page">Nosso Viver em Deus</a></li>
+            <li><a href="SonhosViagens.html">Sonhos e Viagens</a></li>
+            <li><a href="NossoFuturo.html">Nosso Futuro</a></li>
+            <li><a href="MetasProfissionais.html">Metas Profissionais</a></li>
+            <li><a href="MetasPessoais.html">Metas Pessoais</a></li>
         </ul>
     </menu>
 
-    <section>
-        <div class="blur-bg"></div>
-    </section>
+    <div class="blur-bg" aria-hidden="true"></div>
+
+    <div class="viver-layout">
+        <aside class="viver-sidebar" id="viver-sidebar" aria-label="Navegação do Nosso Viver em Deus">
+            <div class="sidebar-heading">
+                <span class="sidebar-mark" aria-hidden="true">✦</span>
+                <div>
+                    <p class="eyebrow">NOSSO CANTINHO</p>
+                    <h2>Nosso viver<br>em Deus</h2>
+                </div>
+            </div>
+
+            <p class="sidebar-label">CAMINHADA</p>
+            <nav class="section-nav" aria-label="Seções">
+                <button class="section-link active" type="button" data-section="inicio" aria-current="page">
+                    <span class="nav-icon" aria-hidden="true">⌂</span><span>Início</span>
+                </button>
+                <button class="section-link" type="button" data-section="podcasts">
+                    <span class="nav-icon" aria-hidden="true">♫</span><span>Podcasts</span>
+                </button>
+                <button class="section-link" type="button" data-section="biblia">
+                    <span class="nav-icon" aria-hidden="true">▤</span><span>Bíblia</span>
+                </button>
+                <button class="section-link" type="button" data-section="conexoes">
+                    <span class="nav-icon" aria-hidden="true">⌘</span><span>Conexões bíblicas</span>
+                </button>
+                <button class="section-link" type="button" data-section="estudos">
+                    <span class="nav-icon" aria-hidden="true">▧</span><span>Nossos estudos</span>
+                </button>
+                <button class="section-link" type="button" data-section="compartilhar">
+                    <span class="nav-icon" aria-hidden="true">✧</span><span>Compartilhando a Palavra</span>
+                </button>
+                <button class="section-link" type="button" data-section="oracoes">
+                    <span class="nav-icon" aria-hidden="true">♡</span><span>Orações e reflexões</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-note">
+                <span aria-hidden="true">“</span>
+                <p>Estudar, compreender,<br>viver e compartilhar.</p>
+            </div>
+        </aside>
+
+        <main class="viver-main">
+            <header class="mobile-header">
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button"
+                    aria-controls="viver-sidebar" aria-expanded="false" aria-label="Abrir navegação">
+                    <span></span><span></span><span></span>
+                </button>
+                <span>Nosso viver em Deus</span>
+                <span class="mobile-header-mark" aria-hidden="true">✦</span>
+            </header>
+
+            <div class="mobile-sidebar-backdrop" id="mobile-sidebar-backdrop"></div>
+
+            <section class="content-section active" id="section-inicio" data-section-panel="inicio">
+                <div class="welcome-block">
+                    <p class="eyebrow">UM CAMINHO QUE CONSTRUÍMOS JUNTOS</p>
+                    <h1>Nosso viver em Deus<span>.</span></h1>
+                    <p class="welcome-description">Um espaço para aprender, refletir e crescer na Palavra — lado a lado.</p>
+                </div>
+
+                <article class="scripture-banner">
+                    <div class="scripture-decoration" aria-hidden="true">✧</div>
+                    <p class="scripture-label">NOSSO PROPÓSITO</p>
+                    <blockquote>“Antes, crescei na graça e conhecimento de nosso Senhor e Salvador Jesus Cristo.”</blockquote>
+                    <p class="scripture-reference">2 Pedro 3:18</p>
+                </article>
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">EXPLORE ESTE ESPAÇO</p>
+                        <h2>Nossa caminhada</h2>
+                    </div>
+                    <p class="section-heading-note">Cada passo, um novo aprendizado.</p>
+                </div>
+
+                <div class="feature-grid">
+                    <button class="feature-card feature-card-podcast" type="button" data-go-section="podcasts">
+                        <span class="feature-icon" aria-hidden="true">♫</span>
+                        <span class="feature-title">Podcasts</span>
+                        <span class="feature-description">Ouvir, aprender e conversar sobre a Palavra.</span>
+                        <span class="feature-arrow" aria-hidden="true">↗</span>
+                    </button>
+                    <button class="feature-card feature-card-bible" type="button" data-go-section="biblia">
+                        <span class="feature-icon" aria-hidden="true">▤</span>
+                        <span class="feature-title">Bíblia</span>
+                        <span class="feature-description">Ler as Escrituras e explorar seus ensinamentos.</span>
+                        <span class="feature-arrow" aria-hidden="true">↗</span>
+                    </button>
+                    <button class="feature-card feature-card-connections" type="button" data-go-section="conexoes">
+                        <span class="feature-icon" aria-hidden="true">⌘</span>
+                        <span class="feature-title">Conexões bíblicas</span>
+                        <span class="feature-description">Descobrir como as passagens se relacionam.</span>
+                        <span class="feature-arrow" aria-hidden="true">↗</span>
+                    </button>
+                    <button class="feature-card feature-card-studies" type="button" data-go-section="estudos">
+                        <span class="feature-icon" aria-hidden="true">▧</span>
+                        <span class="feature-title">Nossos estudos</span>
+                        <span class="feature-description">Guardar aprendizados e anotações da caminhada.</span>
+                        <span class="feature-arrow" aria-hidden="true">↗</span>
+                    </button>
+                    <button class="feature-card feature-card-sharing" type="button" data-go-section="compartilhar">
+                        <span class="feature-icon" aria-hidden="true">✧</span>
+                        <span class="feature-title">Compartilhando a Palavra</span>
+                        <span class="feature-description">Organizar estudos para compartilhar o Evangelho.</span>
+                        <span class="feature-arrow" aria-hidden="true">↗</span>
+                    </button>
+                    <button class="feature-card feature-card-prayer" type="button" data-go-section="oracoes">
+                        <span class="feature-icon" aria-hidden="true">♡</span>
+                        <span class="feature-title">Orações e reflexões</span>
+                        <span class="feature-description">Registrar pedidos, gratidão e testemunhos.</span>
+                        <span class="feature-arrow" aria-hidden="true">↗</span>
+                    </button>
+                </div>
+
+                <div class="home-bottom-grid">
+                    <article class="daily-verse-card">
+                        <div class="card-topline"><span class="eyebrow">PARA HOJE</span><span aria-hidden="true">✦</span></div>
+                        <h2>Uma palavra para guardar</h2>
+                        <blockquote>“O Senhor é o meu pastor; nada me faltará.”</blockquote>
+                        <p class="daily-verse-reference">Salmos 23:1</p>
+                        <p class="muted-note">Em breve, este espaço terá uma passagem diária com contexto e histórico de leitura.</p>
+                        <button class="text-action" type="button" data-go-section="biblia">Explorar a Bíblia <span aria-hidden="true">→</span></button>
+                    </article>
+                    <article class="reflection-card">
+                        <span class="reflection-symbol" aria-hidden="true">❝</span>
+                        <p class="eyebrow">UM ESPAÇO DE REFLEXÃO</p>
+                        <h2>O que temos aprendido?</h2>
+                        <p>Que cada leitura nos aproxime de Deus e que aquilo que aprendemos também transforme a maneira como vivemos.</p>
+                        <span class="reflection-signature">Nossa caminhada, juntos.</span>
+                    </article>
+                </div>
+            </section>
+
+            <section class="content-section placeholder-section" id="section-podcasts" data-section-panel="podcasts" hidden>
+                <p class="eyebrow">APRENDER TAMBÉM É OUVIR</p>
+                <h1>Podcasts</h1>
+
+                <p class="podcast-intro">
+                    Um espaço para ouvir, aprender e conversar sobre aquilo que
+                    fortalece nossa fé e nosso conhecimento da Palavra.
+                </p>
+
+                <div class="podcast-feature">
+                    <div class="podcast-feature-info">
+                        <span class="podcast-feature-label">NOSSO PODCAST</span>
+                        <h2>Teologia da Reforma</h2>
+                        <p>
+                            Pregações expositivas e reflexões bíblicas para
+                            crescermos juntos no conhecimento das Escrituras.
+                        </p>
+                        <a
+                            href="https://open.spotify.com/show/0SIvDrNg2i4PK3937GvQEP"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-external-link"
+                        >
+                            Abrir no Spotify ↗
+                        </a>
+                    </div>
+
+                    <div class="spotify-player-container">
+                        <iframe
+                            title="Teologia da Reforma no Spotify"
+                            src="https://open.spotify.com/embed/show/0SIvDrNg2i4PK3937GvQEP?utm_source=generator&theme=0"
+                            width="100%"
+                            height="352"
+                            frameborder="0"
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                            loading="lazy"
+                        ></iframe>
+                    </div>
+                </div>
+
+                <div class="podcast-next-steps">
+                    <div>
+                        <span>♫</span>
+                        <div>
+                            <strong>Escolher um episódio</strong>
+                            <small>Um catálogo para encontrar o próximo estudo.</small>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span>✧</span>
+                        <div>
+                            <strong>Deixar a escolha para a roleta</strong>
+                            <small>Uma maneira diferente de descobrir mensagens.</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="content-section placeholder-section" id="section-biblia" data-section-panel="biblia" hidden>
+                <p class="eyebrow">A PALAVRA COMO FUNDAMENTO</p><h1>Bíblia</h1>
+                <p>Uma biblioteca para percorrer as Escrituras, livro por livro, capítulo por capítulo.</p>
+                <div class="coming-soon-note"><span>▤</span><div><strong>A biblioteca bíblica será construída nesta etapa.</strong><small>Fase 3 — Fonte, livros, capítulos e versículos.</small></div></div>
+            </section>
+            <section class="content-section placeholder-section" id="section-conexoes" data-section-panel="conexoes" hidden>
+                <p class="eyebrow">AS ESCRITURAS EM DIÁLOGO</p><h1>Conexões bíblicas</h1>
+                <p>Um lugar para investigar referências cruzadas e registrar relações que descobrirmos durante os estudos.</p>
+                <div class="coming-soon-note"><span>⌘</span><div><strong>As conexões virão depois da biblioteca bíblica.</strong><small>Fase 6 — Referências confiáveis e conexões pessoais.</small></div></div>
+            </section>
+            <section class="content-section placeholder-section" id="section-estudos" data-section-panel="estudos" hidden>
+                <p class="eyebrow">APRENDIZADOS QUE PERMANECEM</p><h1>Nossos estudos</h1>
+                <p>Cadernos para registrar o que entendemos, nossas dúvidas e as aplicações que queremos levar para a vida.</p>
+                <div class="coming-soon-note"><span>▧</span><div><strong>Nossos cadernos serão a próxima construção após a Bíblia.</strong><small>Fase 4 — Cadernos e anotações compartilhadas.</small></div></div>
+            </section>
+            <section class="content-section placeholder-section" id="section-compartilhar" data-section-panel="compartilhar" hidden>
+                <p class="eyebrow">A PALAVRA COMPARTILHADA</p><h1>Compartilhando a Palavra</h1>
+                <p>Preparar estudos temáticos para explicar, com cuidado e fundamento bíblico, aquilo que temos aprendido.</p>
+                <div class="coming-soon-note"><span>✧</span><div><strong>Esta biblioteca será desenvolvida mais adiante.</strong><small>Fase 7 — Estudos temáticos e passagens relacionadas.</small></div></div>
+            </section>
+            <section class="content-section placeholder-section" id="section-oracoes" data-section-panel="oracoes" hidden>
+                <p class="eyebrow">FÉ, ESPERANÇA E GRATIDÃO</p><h1>Orações e reflexões</h1>
+                <p>Um registro íntimo dos pedidos, das reflexões, da gratidão e dos testemunhos que marcam nossa caminhada.</p>
+                <div class="coming-soon-note"><span>♡</span><div><strong>Este espaço será construído na última fase.</strong><small>Fase 8 — Registros, acompanhamentos e testemunhos.</small></div></div>
+            </section>
+
+            <footer class="viver-footer">
+                <span>Nosso viver em Deus</span><span>“Crescei na graça e conhecimento.” · 2 Pedro 3:18</span>
+            </footer>
+        </main>
+    </div>
 
     <script src="../assets/JS/Global.js"></script>
     <script src="../assets/JS/NossoViver.js"></script>
 </body>
+</html>
