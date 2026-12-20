@@ -1443,6 +1443,968 @@
     text-decoration: underline;
 }
 
+/* ==========================================
+   FASE 4 — CADERNOS DE ESTUDO
+========================================== */
+
+.studies-section {
+    width: 100%;
+}
+
+.studies-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 35px;
+}
+
+.studies-heading h1 {
+    margin: 8px 0 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 46px);
+    color: #294956;
+}
+
+.studies-intro {
+    max-width: 620px;
+    margin: 0;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #71858d;
+}
+
+.studies-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 17px;
+    border: 1px solid rgba(49, 91, 112, 0.15);
+    border-radius: 10px;
+    background: #315b70;
+    color: #fff;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.studies-primary-button:hover {
+    background: #24495d;
+    transform: translateY(-2px);
+}
+
+.studies-primary-button span {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.studies-status {
+    margin: 20px 0;
+    padding: 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.65);
+    color: #647b83;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+}
+
+.studies-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    padding: 35px 20px;
+    border: 1px dashed rgba(87, 124, 139, 0.3);
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.38);
+    text-align: center;
+}
+
+.studies-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 17px;
+    border-radius: 17px;
+    background: #e8f0f2;
+    color: #648797;
+    font-size: 27px;
+}
+
+.studies-empty h2 {
+    margin: 0 0 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    color: #315363;
+}
+
+.studies-empty p {
+    max-width: 420px;
+    margin: 0 0 20px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #778b92;
+}
+
+.studies-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+/* ==========================================
+   FASE 4 — CARDS DOS CADERNOS
+========================================== */
+
+.study-notebook-card {
+    position: relative;
+    min-width: 0;
+    min-height: 190px;
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 8px 24px rgba(35, 68, 80, 0.06);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.study-notebook-card:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 13px 30px rgba(35, 68, 80, 0.1);
+}
+
+.study-notebook-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.study-notebook-card-icon {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    margin-bottom: 20px;
+    border-radius: 13px;
+    background: #e8f0f2;
+    color: #557f91;
+    font-size: 22px;
+}
+
+.study-notebook-card-title {
+    margin: 0 0 8px;
+    color: #315363;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    line-height: 1.15;
+}
+
+.study-notebook-card-description {
+    margin: 0;
+    color: #778b92;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.studies-primary-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+
+/* ==========================================
+   FORMULÁRIO — MODAL DE CADERNOS
+========================================== */
+
+.study-modal {
+    width: min(520px, calc(100% - 32px));
+    max-width: 520px;
+    max-height: min(90dvh, 720px);
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    background: #fbfcfa;
+    color: #315363;
+    box-shadow: 0 24px 80px rgba(25, 48, 58, 0.22);
+}
+
+.study-modal::backdrop {
+    background: rgba(24, 43, 50, 0.48);
+    backdrop-filter: blur(4px);
+}
+
+.study-modal-container {
+    max-height: min(90dvh, 720px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+.study-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 30px 30px 24px;
+    border-bottom: 1px solid rgba(81, 115, 127, 0.12);
+}
+
+.study-modal-header h2 {
+    margin: 8px 0 9px;
+    color: #294956;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    line-height: 1.1;
+}
+
+.study-modal-description {
+    max-width: 370px;
+    margin: 0;
+    color: #788b91;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.study-modal-close {
+    display: grid;
+    flex: 0 0 38px;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 11px;
+    background: #edf2f2;
+    color: #55717b;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.study-modal-close:hover {
+    background: #e1e9e9;
+}
+
+.study-notebook-form {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+    padding: 27px 30px 30px;
+}
+
+.study-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.study-form-field label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #3c5b66;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.study-form-field label > span:first-child:not(.study-field-optional) {
+    color: #a46f69;
+}
+
+.study-field-optional {
+    color: #98a7aa;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.study-form-field input,
+.study-form-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid #dce5e5;
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+    color: #34535e;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.study-form-field input {
+    min-height: 47px;
+}
+
+.study-form-field textarea {
+    min-height: 112px;
+    resize: vertical;
+}
+
+.study-form-field input::placeholder,
+.study-form-field textarea::placeholder {
+    color: #a8b5b8;
+}
+
+.study-form-field input:focus,
+.study-form-field textarea:focus {
+    border-color: #7c9eaa;
+    box-shadow: 0 0 0 3px rgba(91, 137, 153, 0.12);
+}
+
+.study-form-field small {
+    color: #91a0a4;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.study-form-status {
+    margin: -8px 0 0;
+    color: #9a625b;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.study-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 8px;
+}
+
+.study-secondary-button {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid #dce5e5;
+    border-radius: 10px;
+    background: transparent;
+    color: #637b83;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.study-secondary-button:hover {
+    background: #edf2f2;
+}
+
+.study-modal-actions button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+
+/* ==========================================
+   FASE 4 — CABEÇALHO INTERNO DO CADERNO
+========================================== */
+
+.study-notebook-detail {
+    width: 100%;
+    min-width: 0;
+    animation: viverAppear 0.25s ease;
+}
+
+.study-detail-navigation {
+    margin-bottom: 25px;
+}
+
+.study-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    border: 1px solid rgba(87, 124, 139, 0.2);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.55);
+    color: #55717b;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.study-back-button:hover {
+    background: rgba(255, 255, 255, 0.9);
+    color: #315363;
+}
+
+.study-detail-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.study-detail-header > div {
+    min-width: 0;
+}
+
+.study-detail-header h2,
+#study-detail-title {
+    margin: 8px 0 6px;
+    color: #294956;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 3vw, 39px);
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+#study-detail-description {
+    max-width: 650px;
+    margin: 0;
+    color: #778b92;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.study-detail-header > button {
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   NOVO ESTUDO — FORMULÁRIO E ELEMENTOS
+========================================== */
+
+/* Estrutura geral do formulário */
+.study-note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 27px 30px 30px;
+}
+
+/* Campos e seções */
+.study-note-form .study-form-field,
+.study-note-form .study-note-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.study-note-form label,
+.study-note-form .study-section-title {
+    color: #3c5b66;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* Campo de título */
+#study-note-title {
+    width: 100%;
+    min-height: 50px;
+    padding: 13px 14px;
+    border: 1px solid #dce5e5;
+    border-radius: 11px;
+    background: #fff;
+    color: #34535e;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+#study-note-title:focus {
+    border-color: #7c9eaa;
+    box-shadow: 0 0 0 3px rgba(91, 137, 153, 0.12);
+}
+
+/* Tipo de estudo */
+.study-type-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.study-type-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px;
+    border: 1px solid #dce5e5;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+}
+
+.study-type-option:has(input:checked) {
+    border-color: #789ba8;
+    background: #edf3f3;
+}
+
+.study-type-option input {
+    flex-shrink: 0;
+    margin-top: 3px;
+    accent-color: #527c8c;
+}
+
+.study-type-option span {
+    color: #52707b;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Cadernos relacionados */
+#study-note-notebooks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.study-notebook-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #dce5e5;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.study-notebook-checkbox:has(input:checked) {
+    border-color: #789ba8;
+    background: #edf3f3;
+}
+
+.study-notebook-checkbox input {
+    flex-shrink: 0;
+    accent-color: #527c8c;
+}
+
+.study-notebook-checkbox span {
+    min-width: 0;
+    color: #496773;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* Lista de referências */
+#study-reference-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.study-reference-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 18px;
+    border: 1px solid #dce5e5;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.72);
+}
+
+.study-reference-card h4 {
+    margin: 0;
+    color: #456572;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.study-reference-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.study-reference-fields > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.study-reference-fields label {
+    color: #71868c;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.study-reference-fields select,
+.study-reference-fields input {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 9px 11px;
+    border: 1px solid #dce5e5;
+    border-radius: 9px;
+    background: #fff;
+    color: #34535e;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+}
+
+.study-reference-fields select:focus,
+.study-reference-fields input:focus {
+    border-color: #7c9eaa;
+    box-shadow: 0 0 0 3px rgba(91, 137, 153, 0.1);
+}
+
+/* Botão adicionar referência */
+#study-add-reference {
+    align-self: flex-start;
+    min-height: 40px;
+    padding: 0 15px;
+    border: 1px solid #d5e1e3;
+    border-radius: 9px;
+    background: #edf3f3;
+    color: #527482;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#study-add-reference:hover {
+    background: #e1ebed;
+}
+
+/* Editores de texto */
+.study-rich-editor {
+    width: 100%;
+    min-height: 125px;
+    padding: 15px;
+    border: 1px solid #dce5e5;
+    border-radius: 11px;
+    background: #fff;
+    color: #405e68;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    outline: none;
+    overflow-wrap: anywhere;
+}
+
+.study-rich-editor:focus {
+    border-color: #7c9eaa;
+    box-shadow: 0 0 0 3px rgba(91, 137, 153, 0.1);
+}
+
+.study-rich-editor:empty::before {
+    content: attr(data-placeholder);
+    color: #a8b5b8;
+    pointer-events: none;
+}
+
+.study-rich-editor p {
+    margin: 0 0 10px;
+}
+
+.study-rich-editor ul,
+.study-rich-editor ol {
+    padding-left: 22px;
+}
+
+/* Status e ações */
+#study-note-form-status {
+    margin: 0;
+    color: #9a625b;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#study-note-submit {
+    min-height: 45px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 10px;
+    background: #527c8c;
+    color: #fff;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#study-note-submit:hover {
+    background: #3f6878;
+}
+
+#study-note-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* ==========================================
+   RESPONSIVIDADE — FORMULÁRIO DE ESTUDO
+========================================== */
+
+@media (max-width: 600px) {
+    .study-note-form {
+        gap: 21px;
+        padding: 23px 22px 25px;
+    }
+
+    .study-type-options,
+    #study-note-notebooks {
+        grid-template-columns: 1fr;
+    }
+
+    .study-reference-card {
+        padding: 15px;
+    }
+
+    .study-reference-fields {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .study-rich-editor {
+        min-height: 115px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 360px) {
+    .study-note-form {
+        padding-right: 17px;
+        padding-left: 17px;
+    }
+
+    .study-reference-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   CORREÇÃO — CADERNOS RELACIONADOS
+========================================== */
+
+#study-note-notebooks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-top: 4px;
+}
+
+#study-note-notebooks .study-notebook-checkbox {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: center;
+    justify-content: start;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 66px;
+    padding: 15px 16px;
+
+    border: 1px solid #dce5e5;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.72);
+
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Checkbox */
+#study-note-notebooks .study-notebook-checkbox input[type="checkbox"] {
+    display: block;
+    width: 18px;
+    min-width: 18px;
+    height: 18px;
+    min-height: 18px;
+    margin: 0;
+    padding: 0;
+
+    accent-color: #527c8c;
+    cursor: pointer;
+}
+
+/* Nome do caderno */
+#study-note-notebooks .study-notebook-checkbox span {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+
+    color: #496773;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: left;
+
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+/* Cartão selecionado */
+#study-note-notebooks .study-notebook-checkbox:has(input:checked) {
+    border-color: #789ba8;
+    background: #edf3f3;
+    box-shadow: 0 0 0 2px rgba(91, 137, 153, 0.08);
+}
+
+/* Interação */
+#study-note-notebooks .study-notebook-checkbox:hover {
+    border-color: #9bb5bd;
+    background: #f3f7f6;
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    #study-note-notebooks {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    #study-note-notebooks .study-notebook-checkbox {
+        min-height: 58px;
+        padding: 13px 15px;
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 760px) {
+    .study-detail-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .study-detail-header > button {
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .study-detail-header h2,
+    #study-detail-title {
+        font-size: 30px;
+    }
+
+    .study-detail-navigation {
+        margin-bottom: 20px;
+    }
+}
+
+
+/* ==========================================
+   MODAL — TELAS PEQUENAS
+========================================== */
+
+@media (max-width: 600px) {
+    .study-modal {
+        position: fixed;
+        inset: auto 0 0;
+        width: 100%;
+        max-width: none;
+        max-height: 92dvh;
+        margin: 0;
+        border: 0;
+        border-radius: 21px 21px 0 0;
+        box-shadow: 0 -12px 50px rgba(25, 48, 58, 0.18);
+    }
+
+    .study-modal-container {
+        max-height: 92dvh;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .study-modal-header {
+        padding: 25px 22px 20px;
+    }
+
+    .study-modal-header h2 {
+        font-size: 29px;
+    }
+
+    .study-notebook-form {
+        gap: 21px;
+        padding: 23px 22px 25px;
+    }
+
+    .study-form-field input {
+        min-height: 49px;
+        font-size: 16px;
+    }
+
+    .study-form-field textarea {
+        min-height: 125px;
+        font-size: 16px;
+    }
+
+    .study-modal-actions {
+        display: grid;
+        grid-template-columns: 1fr 1.35fr;
+        gap: 10px;
+        padding-top: 5px;
+    }
+
+    .study-modal-actions button {
+        min-height: 48px;
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    .study-modal-header {
+        padding-right: 17px;
+        padding-left: 17px;
+    }
+
+    .study-notebook-form {
+        padding-right: 17px;
+        padding-left: 17px;
+    }
+}
 
 
 /* Player compacto no celular */
@@ -1511,5 +2473,16 @@
         line-height: 1.5;
         color: #82949a;
     }
+        .studies-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 
+    .studies-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .studies-heading > .studies-primary-button {
+        width: 100%;
+    }
 }

@@ -325,11 +325,425 @@
                 <p>Um lugar para investigar referências cruzadas e registrar relações que descobrirmos durante os estudos.</p>
                 <div class="coming-soon-note"><span>⌘</span><div><strong>As conexões virão depois da biblioteca bíblica.</strong><small>Fase 6 — Referências confiáveis e conexões pessoais.</small></div></div>
             </section>
-            <section class="content-section placeholder-section" id="section-estudos" data-section-panel="estudos" hidden>
-                <p class="eyebrow">APRENDIZADOS QUE PERMANECEM</p><h1>Nossos estudos</h1>
-                <p>Cadernos para registrar o que entendemos, nossas dúvidas e as aplicações que queremos levar para a vida.</p>
-                <div class="coming-soon-note"><span>▧</span><div><strong>Nossos cadernos serão a próxima construção após a Bíblia.</strong><small>Fase 4 — Cadernos e anotações compartilhadas.</small></div></div>
+            
+            <section class="content-section studies-section" id="section-estudos" data-section-panel="estudos" hidden>
+
+                <div class="studies-heading">
+                    <div>
+                        <p class="eyebrow">APRENDIZADOS QUE PERMANECEM</p>
+                        <h1>Nossos cadernos</h1>
+                        <p class="studies-intro">
+                            Espaços para organizar nossos estudos, registrar descobertas
+                            e guardar aquilo que aprendemos juntos.
+                        </p>
+                    </div>
+
+                    <button type="button" class="studies-primary-button" id="study-create-notebook-button">
+                        <span aria-hidden="true">＋</span>
+                        Novo caderno
+                    </button>
+                </div>
+
+                <div id="study-notebooks-status" class="studies-status" role="status" hidden></div>
+
+                <div id="study-notebooks-empty" class="studies-empty" hidden>
+                    <span class="studies-empty-icon" aria-hidden="true">▧</span>
+                    <h2>Nossa história de estudos começa aqui</h2>
+                    <p>
+                        Criem o primeiro caderno para reunir passagens,
+                        aprendizados, dúvidas e aplicações.
+                    </p>
+                    <button type="button" class="studies-primary-button" id="study-create-first-notebook-button">
+                        Criar caderno
+                    </button>
+                </div>
+
+                <div id="study-notebooks-grid" class="studies-grid"></div>
+
+            <!-- VISUALIZAÇÃO INTERNA DO CADERNO -->
+            <div id="study-notebook-detail" class="study-notebook-detail" hidden>
+
+                <div class="study-detail-navigation">
+                    <button
+                        type="button"
+                        class="study-back-button"
+                        id="study-back-to-notebooks"
+                    >
+                        <span aria-hidden="true">←</span>
+                        Voltar aos cadernos
+                    </button>
+                </div>
+
+                <header class="study-detail-header">
+                    <div>
+                        <p class="eyebrow">NOSSA CAMINHADA</p>
+                        <h2 id="study-detail-title"></h2>
+                        <p id="study-detail-description"></p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="studies-primary-button"
+                        id="study-create-note-button"
+                    >
+                        <span aria-hidden="true">＋</span>
+                        Novo estudo
+                    </button>
+                </header>
+
+                <div
+                    id="study-notes-status"
+                    class="studies-status"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
+
+                <div id="study-notes-empty" class="studies-empty" hidden>
+                    <span class="studies-empty-icon" aria-hidden="true">▤</span>
+                    <h3>Nenhum estudo neste caderno ainda</h3>
+                    <p>
+                        Este é o espaço para reunir passagens, descobertas,
+                        aprendizados e reflexões sobre este tema.
+                    </p>
+                    <button
+                        type="button"
+                        class="studies-primary-button"
+                        id="study-create-first-note-button"
+                    >
+                        Criar estudo
+                    </button>
+                </div>
+
+                <div id="study-notes-list" class="study-notes-list"></div>
+
+            </div>
+
             </section>
+            
+            <!-- MODAL — CRIAR CADERNO -->
+            <dialog class="study-modal" id="study-notebook-modal" aria-labelledby="study-notebook-modal-title">
+
+                <div class="study-modal-container">
+
+                    <header class="study-modal-header">
+                        <div>
+                            <p class="eyebrow">NOSSA CAMINHADA</p>
+                            <h2 id="study-notebook-modal-title">Novo caderno</h2>
+                            <p class="study-modal-description">
+                                Um novo espaço para reunir aprendizados e descobertas bíblicas.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="study-modal-close"
+                            id="study-notebook-modal-close"
+                            aria-label="Fechar formulário"
+                        >
+                            ×
+                        </button>
+                    </header>
+
+                    <form id="study-notebook-form" class="study-notebook-form">
+
+                        <div class="study-form-field">
+                            <label for="study-notebook-title">
+                                Nome do caderno
+                                <span aria-hidden="true">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="study-notebook-title"
+                                name="title"
+                                placeholder="Ex.: O Sermão do Monte"
+                                maxlength="180"
+                                autocomplete="off"
+                                required
+                            >
+
+                            <small>Escolha um nome que represente o tema do estudo.</small>
+                        </div>
+
+                        <div class="study-form-field">
+                            <label for="study-notebook-description">
+                                Descrição
+                                <span class="study-field-optional">Opcional</span>
+                            </label>
+
+                            <textarea
+                                id="study-notebook-description"
+                                name="description"
+                                rows="4"
+                                placeholder="Sobre o que vamos estudar neste caderno?"
+                            ></textarea>
+
+                            <small>Uma breve apresentação para identificar o propósito do caderno.</small>
+                        </div>
+
+                        <p
+                            class="study-form-status"
+                            id="study-notebook-form-status"
+                            role="status"
+                            aria-live="polite"
+                            hidden
+                        ></p>
+
+                        <footer class="study-modal-actions">
+                            <button
+                                type="button"
+                                class="study-secondary-button"
+                                id="study-notebook-cancel"
+                            >
+                                Cancelar
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="studies-primary-button"
+                                id="study-notebook-submit"
+                            >
+                                Criar caderno
+                            </button>
+                        </footer>
+
+                    </form>
+                </div>
+
+            </dialog>
+
+
+            <!-- MODAL — CRIAR ESTUDO -->
+            <dialog
+                class="study-modal study-note-modal"
+                id="study-note-modal"
+                aria-labelledby="study-note-modal-title"
+            >
+                <div class="study-modal-container">
+
+                    <header class="study-modal-header">
+                        <div>
+                            <p class="eyebrow">NOSSA CAMINHADA</p>
+                            <h2 id="study-note-modal-title">Novo estudo</h2>
+                            <p class="study-modal-description">
+                                Registrem aquilo que estão descobrindo nas Escrituras.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="study-modal-close"
+                            id="study-note-modal-close"
+                            aria-label="Fechar formulário"
+                        >
+                            ×
+                        </button>
+                    </header>
+
+                    <form id="study-note-form" class="study-note-form">
+
+                        <!-- TÍTULO -->
+                        <div class="study-form-field">
+                            <label for="study-note-title">Título do estudo</label>
+                            <input
+                                type="text"
+                                id="study-note-title"
+                                name="title"
+                                maxlength="180"
+                                placeholder="Ex.: As bem-aventuranças"
+                            >
+                        </div>
+
+                        <!-- TIPO -->
+                        <fieldset class="study-note-fieldset">
+                            <legend>Tipo de estudo</legend>
+
+                            <label class="study-type-option">
+                                <input
+                                    type="radio"
+                                    name="study_type"
+                                    value="passage"
+                                    checked
+                                >
+                                <span>
+                                    <strong>Passagem bíblica</strong>
+                                    <small>Estudo de um trecho contínuo das Escrituras.</small>
+                                </span>
+                            </label>
+
+                            <label class="study-type-option">
+                                <input
+                                    type="radio"
+                                    name="study_type"
+                                    value="connection"
+                                >
+                                <span>
+                                    <strong>Conexão bíblica</strong>
+                                    <small>Relação entre dois ou mais versículos.</small>
+                                </span>
+                            </label>
+                        </fieldset>
+
+                        <!-- CADERNOS -->
+                        <div class="study-form-field">
+                            <label>Cadernos relacionados</label>
+                            <p class="study-field-help">
+                                O estudo poderá aparecer em mais de um caderno.
+                            </p>
+
+                            <div
+                                id="study-note-notebooks"
+                                class="study-note-notebooks"
+                            ></div>
+                        </div>
+
+                        <!-- REFERÊNCIAS -->
+                        <section class="study-reference-section">
+                            <div class="study-section-heading">
+                                <div>
+                                    <h3>Referências bíblicas</h3>
+                                    <p>
+                                        Selecione os trechos utilizados neste estudo.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div id="study-reference-list"></div>
+
+                            <button
+                                type="button"
+                                class="study-secondary-button"
+                                id="study-add-reference"
+                                hidden
+                            >
+                                ＋ Adicionar referência
+                            </button>
+
+                            <div
+                                id="study-reference-status"
+                                class="studies-status"
+                                role="status"
+                                hidden
+                            ></div>
+                        </section>
+
+                        <!-- CONTEÚDO -->
+                        <section class="study-editor-section">
+                            <div class="study-section-heading">
+                                <h3>Nossas anotações</h3>
+                                <p>
+                                    Preencham os campos que fizerem sentido.
+                                    Nenhum deles é obrigatório.
+                                </p>
+                            </div>
+
+                            <div class="study-editor-field">
+                                <label for="study-understandings">
+                                    Entendimentos
+                                </label>
+                                <div
+                                    id="study-understandings"
+                                    class="study-rich-editor"
+                                    contenteditable="true"
+                                    data-placeholder="O que compreendemos a partir deste estudo?"
+                                ></div>
+                            </div>
+
+                            <div class="study-editor-field">
+                                <label for="study-about-god">
+                                    Aprendizados sobre Deus
+                                </label>
+                                <div
+                                    id="study-about-god"
+                                    class="study-rich-editor"
+                                    contenteditable="true"
+                                    data-placeholder="O que este texto nos revela sobre Deus?"
+                                ></div>
+                            </div>
+
+                            <div class="study-editor-field">
+                                <label for="study-about-us">
+                                    Aprendizados sobre nós
+                                </label>
+                                <div
+                                    id="study-about-us"
+                                    class="study-rich-editor"
+                                    contenteditable="true"
+                                    data-placeholder="O que aprendemos sobre a humanidade e sobre nós?"
+                                ></div>
+                            </div>
+
+                            <div class="study-editor-field">
+                                <label for="study-applications">
+                                    Aplicações práticas
+                                </label>
+                                <div
+                                    id="study-applications"
+                                    class="study-rich-editor"
+                                    contenteditable="true"
+                                    data-placeholder="Como podemos aplicar esse aprendizado em nossa vida?"
+                                ></div>
+                            </div>
+
+                            <div class="study-editor-field">
+                                <label for="study-questions">
+                                    Dúvidas
+                                </label>
+                                <div
+                                    id="study-questions"
+                                    class="study-rich-editor"
+                                    contenteditable="true"
+                                    data-placeholder="Quais perguntas ainda temos?"
+                                ></div>
+                            </div>
+
+                            <div class="study-editor-field">
+                                <label for="study-free-notes">
+                                    Anotações livres
+                                </label>
+                                <div
+                                    id="study-free-notes"
+                                    class="study-rich-editor"
+                                    contenteditable="true"
+                                    data-placeholder="Outras observações, descobertas e pensamentos..."
+                                ></div>
+                            </div>
+                        </section>
+
+                        <!-- STATUS -->
+                        <div
+                            id="study-note-form-status"
+                            class="studies-status"
+                            role="status"
+                            aria-live="polite"
+                            hidden
+                        ></div>
+
+                        <!-- AÇÕES -->
+                        <footer class="study-note-form-actions">
+                            <button
+                                type="button"
+                                class="study-cancel-button"
+                                id="study-note-cancel"
+                            >
+                                Cancelar
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="studies-primary-button"
+                                id="study-note-submit"
+                            >
+                                Salvar estudo
+                            </button>
+                        </footer>
+
+                    </form>
+                </div>
+            </dialog>
+
+            
             <section class="content-section placeholder-section" id="section-compartilhar" data-section-panel="compartilhar" hidden>
                 <p class="eyebrow">A PALAVRA COMPARTILHADA</p><h1>Compartilhando a Palavra</h1>
                 <p>Preparar estudos temáticos para explicar, com cuidado e fundamento bíblico, aquilo que temos aprendido.</p>
