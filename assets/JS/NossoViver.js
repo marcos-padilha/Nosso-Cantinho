@@ -10,6 +10,7 @@ let roletaConfigurada = false;
 let bibleIndex = null;
 let bibleCarregada = false;
 let bibleCarregando = false;
+let bibleIndexPromise = null;
 let bibleLivroSelecionado = 0;
 let bibleCapituloSelecionado = 0;
 let bibleRequisicaoAtual = 0;
@@ -43,6 +44,42 @@ let tipoOracaoReflexao = "prayer";
 let oracoesReflexoesCarregando = false;
 let oracaoReflexaoSalvando = false;
 let versiculoDoDiaCarregando = false;
+
+async function obterIndiceBiblia() {
+    // Reutiliza o índice se ele já estiver carregado.
+    if (Array.isArray(bibleIndex?.books)) {
+        return {
+            success: true,
+            index: bibleIndex
+        };
+    }
+
+    // Reutiliza uma consulta que já esteja em andamento.
+    if (!bibleIndexPromise) {
+        bibleIndexPromise = requisicao("get-bible-index")
+            .then(resultado => {
+                if (
+                    !resultado?.success ||
+                    !Array.isArray(resultado.index?.books)
+                ) {
+                    throw new Error(
+                        "Não foi possível carregar o índice bíblico."
+                    );
+                }
+
+                bibleIndex = resultado.index;
+
+                return resultado;
+            })
+            .catch(error => {
+                // Permite tentar novamente se a consulta falhar.
+                bibleIndexPromise = null;
+                throw error;
+            });
+    }
+
+    return bibleIndexPromise;
+}
 
 function configurarNavegacao() {
     const sidebar = document.getElementById("viver-sidebar");
@@ -1819,13 +1856,10 @@ async function carregarIndiceBiblia() {
     status.textContent = "Carregando os livros da Bíblia...";
 
     try {
-        const resultado = await requisicao("get-bible-index");
-
+    const resultado = await obterIndiceBiblia();
         if (!resultado?.success || !Array.isArray(resultado.index?.books)) {
             throw new Error("Não foi possível carregar os livros bíblicos.");
         }
-
-        bibleIndex = resultado.index;
 
         livroSelect.innerHTML = "";
         capituloSelect.innerHTML = "";
@@ -4403,8 +4437,7 @@ async function carregarVersiculoDoDia() {
         const semente = gerarSemente(dataHoje);
 
         // Obtém o índice bíblico sem interferir nos controles da seção Bíblia.
-        const resultadoIndice = await requisicao("get-bible-index");
-
+const resultadoIndice = await obterIndiceBiblia();
         if (
             !resultadoIndice?.success ||
             !Array.isArray(resultadoIndice.index?.books)
