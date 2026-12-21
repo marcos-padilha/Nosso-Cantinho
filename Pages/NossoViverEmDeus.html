@@ -39,7 +39,7 @@
                     <span class="nav-icon" aria-hidden="true">⌂</span><span>Início</span>
                 </button>
                 <button class="section-link" type="button" data-section="podcasts">
-                    <span class="nav-icon" aria-hidden="true">♫</span><span>Podcasts</span>
+                    <span class="nav-icon" aria-hidden="true">♫</span><span>Podcast</span>
                 </button>
                 <button class="section-link" type="button" data-section="biblia">
                     <span class="nav-icon" aria-hidden="true">▤</span><span>Bíblia</span>
@@ -86,13 +86,12 @@
                 <article class="scripture-banner">
                     <div class="scripture-decoration" aria-hidden="true">✧</div>
                     <p class="scripture-label">NOSSO PROPÓSITO</p>
-                    <blockquote>“Antes, crescei na graça e conhecimento de nosso Senhor e Salvador Jesus Cristo.”</blockquote>
-                    <p class="scripture-reference">2 Pedro 3:18</p>
+                    <blockquote>“O viver é Cristo e o morrer é lucro”</blockquote>
+                    <p class="scripture-reference">Filipenses 1:21</p>
                 </article>
 
                 <div class="section-heading">
                     <div>
-                        <p class="eyebrow">EXPLORE ESTE ESPAÇO</p>
                         <h2>Nossa caminhada</h2>
                     </div>
                     <p class="section-heading-note">Cada passo, um novo aprendizado.</p>
@@ -101,7 +100,7 @@
                 <div class="feature-grid">
                     <button class="feature-card feature-card-podcast" type="button" data-go-section="podcasts">
                         <span class="feature-icon" aria-hidden="true">♫</span>
-                        <span class="feature-title">Podcasts</span>
+                        <span class="feature-title">Podcast</span>
                         <span class="feature-description">Ouvir, aprender e conversar sobre a Palavra.</span>
                         <span class="feature-arrow" aria-hidden="true">↗</span>
                     </button>
@@ -139,37 +138,51 @@
 
                 <div class="home-bottom-grid">
                     <article class="daily-verse-card">
-                        <div class="card-topline"><span class="eyebrow">PARA HOJE</span><span aria-hidden="true">✦</span></div>
+
+                        <div class="card-topline">
+                            <span class="eyebrow">PARA HOJE</span>
+                            <span aria-hidden="true">✦</span>
+                        </div>
+
                         <h2>Uma palavra para guardar</h2>
-                        <blockquote>“O Senhor é o meu pastor; nada me faltará.”</blockquote>
-                        <p class="daily-verse-reference">Salmos 23:1</p>
-                        <p class="muted-note">Em breve, este espaço terá uma passagem diária com contexto e histórico de leitura.</p>
-                        <button class="text-action" type="button" data-go-section="biblia">Explorar a Bíblia <span aria-hidden="true">→</span></button>
+
+                        <blockquote id="daily-verse-text">
+                            Preparando a palavra de hoje...
+                        </blockquote>
+
+                        <p class="daily-verse-reference" id="daily-verse-reference"></p>
+
+                        <p class="muted-note" id="daily-verse-status">
+                            Buscando uma passagem para nossa caminhada.
+                        </p>
+
+                        <button class="text-action" type="button" data-go-section="biblia">
+                            Explorar a Bíblia <span aria-hidden="true">→</span>
+                        </button>
                     </article>
                     <article class="reflection-card">
                         <span class="reflection-symbol" aria-hidden="true">❝</span>
                         <p class="eyebrow">UM ESPAÇO DE REFLEXÃO</p>
                         <h2>O que temos aprendido?</h2>
                         <p>Que cada leitura nos aproxime de Deus e que aquilo que aprendemos também transforme a maneira como vivemos.</p>
-                        <span class="reflection-signature">Nossa caminhada, juntos.</span>
+                        <span class="reflection-signature">Pois em primeiro vem o reino do céu.</span>
                     </article>
                 </div>
             </section>
 
             <section class="content-section podcasts-section" id="section-podcasts" data-section-panel="podcasts" hidden>
                 <p class="eyebrow">APRENDER TAMBÉM É OUVIR</p>
-                <h1>Podcasts</h1>
+                <h1>Podcast</h1>
 
                 <p class="podcast-intro">
-                    Um espaço para acompanhar o Teologia da Reforma,
-                    descobrir episódios e escolher juntos o que ouvir.
+                    Um espaço para ouvir as pregações
                 </p>
 
                 <article class="podcast-feature">
 
                     <!-- INFORMAÇÕES DO EPISÓDIO -->
                     <div class="podcast-feature-info">
-                        <span class="podcast-feature-label">EPISÓDIO EM DESTAQUE</span>
+                        <span class="podcast-feature-label">ÚLTIMO EPISÓDIO</span>
 
                         <div class="podcast-episode-cover">
                             <img
@@ -224,8 +237,7 @@
                         <span class="podcast-feature-label">ESCOLHA ALEATÓRIA</span>
                         <h2 id="podcast-roulette-title">Roleta de episódios</h2>
                         <p>
-                            Sem saber o que ouvir? Deixe a roleta escolher
-                            um episódio para vocês.
+                            Sem saber o que ouvir?
                         </p>
                     </div>
 
@@ -262,8 +274,7 @@
                     <p class="eyebrow">A PALAVRA COMO FUNDAMENTO</p>
                     <h1>Bíblia</h1>
                     <p>
-                        Percorram as Escrituras, descubram seus ensinamentos
-                        e construam juntos uma caminhada de conhecimento.
+                        Onde tudo se inicia e onde tudo termina
                     </p>
                 </div>
 
@@ -320,11 +331,92 @@
 
             </section>
 
-            <section class="content-section placeholder-section" id="section-conexoes" data-section-panel="conexoes" hidden>
-                <p class="eyebrow">AS ESCRITURAS EM DIÁLOGO</p><h1>Conexões bíblicas</h1>
-                <p>Um lugar para investigar referências cruzadas e registrar relações que descobrirmos durante os estudos.</p>
-                <div class="coming-soon-note"><span>⌘</span><div><strong>As conexões virão depois da biblioteca bíblica.</strong><small>Fase 6 — Referências confiáveis e conexões pessoais.</small></div></div>
-            </section>
+            <section class="content-section connections-section" id="section-conexoes" data-section-panel="conexoes" hidden>
+    <header class="connections-heading">
+        <div>
+            <p class="eyebrow">AS ESCRITURAS EM DIÁLOGO</p>
+            <h1>Conexões bíblicas</h1>
+            <p>Referências cruzadas, oficiais e nossas.</p>
+        </div>
+    </header>
+
+    <div class="connections-tabs" role="tablist" aria-label="Áreas de conexões bíblicas">
+        <button type="button" class="connections-tab active" id="connections-tab-library" role="tab" aria-selected="true" aria-controls="connections-library">Biblioteca de referências</button>
+        <button type="button" class="connections-tab" id="connections-tab-personal" role="tab" aria-selected="false" aria-controls="connections-personal">Minhas referências</button>
+    </div>
+
+    <section class="connections-panel" id="connections-library" role="tabpanel" aria-labelledby="connections-tab-library">
+        <div class="connections-panel-heading">
+            <div>
+                <p class="eyebrow">CONSULTA EXTERNA</p>
+                <h2>Referências cruzadas</h2>
+            </div>
+        </div>
+        <div class="connections-search-fields">
+            <div class="connections-field"><label for="cross-book">Livro</label><select id="cross-book" disabled><option>Carregando livros...</option></select></div>
+            <div class="connections-field"><label for="cross-chapter">Capítulo</label><select id="cross-chapter" disabled></select></div>
+            <div class="connections-field"><label for="cross-verse">Versículo</label><input id="cross-verse" type="number" min="1" step="1" value="1"></div>
+            <button type="button" class="connections-primary-button" id="cross-search-button" disabled>Consultar passagem</button>
+        </div>
+        <p class="connections-status" id="cross-status" role="status" aria-live="polite">Carregando índice bíblico...</p>
+        <div class="connections-results" id="cross-results"></div>
+        <aside class="connections-source-note">
+            <strong>Sobre esta biblioteca</strong>
+            <p>As referências são provenientes do conjunto CrossReferences.org / Treasury of Scripture Knowledge (TSK), disponibilizado sob licença CC BY 4.0. A presença de uma referência indica uma associação registrada na fonte, não uma conclusão teológica automática.</p>
+            <a href="https://www.crossreferences.org/" target="_blank" rel="noopener noreferrer">Consultar a fonte original</a>
+        </aside>
+    </section>
+
+    <section class="connections-panel" id="connections-personal" role="tabpanel" aria-labelledby="connections-tab-personal" hidden>
+        <div class="connections-panel-heading">
+            <div>
+                <p class="eyebrow">NOSSO ACERVO</p>
+                <h2>Minhas referências</h2>
+                <p>Registrem conexões encontradas durante a leitura. Os registros são compartilhados entre os dois perfis.</p>
+            </div>
+            <button type="button" class="connections-primary-button" id="personal-reference-create">＋ Nova referência</button>
+        </div>
+        <div class="connections-personal-toolbar">
+            <label class="connections-search-input" for="personal-reference-search">Buscar nos registros<input id="personal-reference-search" type="search" placeholder="Passagem, título, explicação ou tag..."></label>
+            <label class="connections-field" for="personal-reference-filter">Tipo de conexão<select id="personal-reference-filter"><option value="">Todos os tipos</option></select></label>
+        </div>
+        <p class="connections-status" id="personal-reference-status" role="status" aria-live="polite">Carregando nossos registros...</p>
+        <div class="personal-reference-list" id="personal-reference-list"></div>
+    </section>
+</section>
+
+<dialog class="connections-modal" id="personal-reference-modal" aria-labelledby="personal-reference-modal-title">
+    <form id="personal-reference-form" class="connections-modal-content">
+        <header class="connections-modal-header">
+            <div><p class="eyebrow">NOSSO ACERVO</p><h2 id="personal-reference-modal-title">Nova referência</h2></div>
+            <button type="button" class="connections-modal-close" id="personal-reference-close" aria-label="Fechar">×</button>
+        </header>
+        <div class="connections-form-grid">
+            <fieldset class="connections-reference-fieldset">
+                <legend>Passagem principal</legend>
+                <label>Livro<select id="personal-source-book" required></select></label>
+                <label>Capítulo<select id="personal-source-chapter" required></select></label>
+                <label>Versículo<input id="personal-source-verse" type="number" min="1" step="1" value="1" required></label>
+            </fieldset>
+            <fieldset class="connections-reference-fieldset">
+                <legend>Passagem relacionada</legend>
+                <label>Livro<select id="personal-related-book" required></select></label>
+                <label>Capítulo<select id="personal-related-chapter" required></select></label>
+                <label>Versículo<input id="personal-related-verse" type="number" min="1" step="1" value="1" required></label>
+            </fieldset>
+        </div>
+        <label class="connections-form-label">Título <span>Opcional</span><input id="personal-reference-title" maxlength="150" placeholder="Ex.: A promessa e seu cumprimento"></label>
+        <label class="connections-form-label">Tipo de conexão<input id="personal-reference-type" list="personal-reference-types" maxlength="100" placeholder="Ex.: Profecia e cumprimento" required><datalist id="personal-reference-types"><option value="Profecia e cumprimento"><option value="Citação"><option value="Paralelo"><option value="Contraste"><option value="Tema em comum"><option value="Contexto histórico"><option value="Ensinamento relacionado"></datalist></label>
+        <label class="connections-form-label">Explicação<textarea id="personal-reference-explanation" rows="4" maxlength="10000" placeholder="Explique por que vocês relacionaram essas passagens..."></textarea></label>
+        <label class="connections-form-label">Anotações pessoais <span>Opcional</span><textarea id="personal-reference-notes" rows="3" maxlength="10000" placeholder="Observações adicionais..."></textarea></label>
+        <label class="connections-form-label">Tags <span>Opcional · separe por vírgulas</span><input id="personal-reference-tags" maxlength="500" placeholder="aliança, promessa, reino"></label>
+        <p class="connections-status" id="personal-reference-form-status" role="status" aria-live="polite" hidden></p>
+        <footer class="connections-modal-actions">
+            <button type="button" class="connections-secondary-button" id="personal-reference-cancel">Cancelar</button>
+            <button type="submit" class="connections-primary-button" id="personal-reference-save">Salvar referência</button>
+        </footer>
+    </form>
+</dialog>
             
             <section class="content-section studies-section" id="section-estudos" data-section-panel="estudos" hidden>
 
@@ -743,17 +835,571 @@
                 </div>
             </dialog>
 
-            
-            <section class="content-section placeholder-section" id="section-compartilhar" data-section-panel="compartilhar" hidden>
-                <p class="eyebrow">A PALAVRA COMPARTILHADA</p><h1>Compartilhando a Palavra</h1>
-                <p>Preparar estudos temáticos para explicar, com cuidado e fundamento bíblico, aquilo que temos aprendido.</p>
-                <div class="coming-soon-note"><span>✧</span><div><strong>Esta biblioteca será desenvolvida mais adiante.</strong><small>Fase 7 — Estudos temáticos e passagens relacionadas.</small></div></div>
+        
+            <section class="content-section sharing-section"
+                id="section-compartilhar"
+                data-section-panel="compartilhar"
+                hidden>
+
+                <header class="sharing-heading">
+                    <div>
+                        <p class="eyebrow">A PALAVRA COMPARTILHADA</p>
+                        <h1>Compartilhando a Palavra</h1>
+                        <p>
+                            Preparar estudos temáticos para explicar, com cuidado
+                            e fundamento bíblico, aquilo que temos aprendido.
+                        </p>
+                    </div>
+                </header>
+
+                <!-- NAVEGAÇÃO INTERNA -->
+                <nav class="sharing-tabs" aria-label="Áreas de preparação">
+                    <button type="button"
+                        class="sharing-tab active"
+                        data-sharing-tab="themes">
+                        Temas sugeridos
+                    </button>
+
+                    <button type="button"
+                        class="sharing-tab"
+                        data-sharing-tab="sermons">
+                        Pregações
+                    </button>
+
+                    <button type="button"
+                        class="sharing-tab"
+                        data-sharing-tab="editor">
+                        Nova pregação
+                    </button>
+                </nav>
+
+                <!-- TEMAS SUGERIDOS -->
+                <div class="sharing-panel"
+                    id="sharing-panel-themes"
+                    data-sharing-panel="themes">
+
+                    <div class="sharing-panel-heading">
+                        <div>
+                            <h2>Temas para reflexão</h2>
+                            <p>
+                                Assuntos que podem servir como ponto de partida
+                                para estudos e mensagens bíblicas.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="sharing-theme-filters"
+                        id="sharing-theme-categories">
+                        <!-- Categorias inseridas pelo JavaScript -->
+                    </div>
+
+                    <div class="sharing-themes-grid"
+                        id="sharing-themes-grid">
+                        <!-- Temas inseridos pelo JavaScript -->
+                    </div>
+
+                    <div class="sharing-empty" id="sharing-themes-empty" hidden>
+                        <h3>Nenhum tema encontrado</h3>
+                        <p>Experimente selecionar outra categoria.</p>
+                    </div>
+                </div>
+
+                <!-- MINHAS PREGAÇÕES -->
+                <div class="sharing-panel"
+                    id="sharing-panel-sermons"
+                    data-sharing-panel="sermons"
+                    hidden>
+
+                    <div class="sharing-panel-heading">
+                        <div>
+                            <h2>Minhas pregações</h2>
+                            <p>
+                                Mensagens, reflexões e estudos que estamos preparando.
+                            </p>
+                        </div>
+
+                        <button type="button"
+                            class="sharing-primary-button"
+                            id="sharing-new-sermon">
+                            + Nova pregação
+                        </button>
+                    </div>
+
+                    <div class="sharing-search">
+                        <input type="search"
+                            id="sharing-sermon-search"
+                            placeholder="Pesquisar pregação pelo título..."
+                            aria-label="Pesquisar pregações">
+
+                        <select id="sharing-sermon-category"
+                            aria-label="Filtrar por categoria">
+                            <option value="">Todas as categorias</option>
+                        </select>
+                    </div>
+
+                    <div class="sharing-status"
+                        id="sharing-sermons-status"
+                        role="status"
+                        aria-live="polite"
+                        hidden></div>
+
+                    <div class="sharing-sermons-grid"
+                        id="sharing-sermons-grid">
+                        <!-- Pregações inseridas pelo JavaScript -->
+                    </div>
+
+                    <div class="sharing-empty"
+                        id="sharing-sermons-empty"
+                        hidden>
+                        <h3>Nenhuma pregação cadastrada</h3>
+                        <p>
+                            Comece criando uma mensagem a partir de um tema
+                            ou de uma reflexão própria.
+                        </p>
+
+                        <button type="button"
+                            class="sharing-primary-button"
+                            id="sharing-create-first-sermon">
+                            Criar primeira pregação
+                        </button>
+                    </div>
+                </div>
+
+                <!-- VISUALIZAÇÃO DE PREGAÇÃO (SOMENTE LEITURA) -->
+                <div class="sharing-panel"
+                    id="sharing-panel-view"
+                    data-sharing-panel="view"
+                    hidden>
+                    <div class="sharing-panel-heading">
+                        <div>
+                            <p class="sharing-view-eyebrow">NOSSA PREPARAÇÃO</p>
+                            <h2 id="sharing-view-title">Pregação</h2>
+                            <p id="sharing-view-subtitle">Visualização da mensagem</p>
+                        </div>
+                        <button type="button"
+                            class="sharing-secondary-button"
+                            id="sharing-view-back">
+                            Voltar às pregações
+                        </button>
+                    </div>
+                    <div id="sharing-view-content" class="sharing-view-content"></div>
+                </div>
+
+                <!-- EDITOR DE PREGAÇÃO -->
+                <div class="sharing-panel"
+                    id="sharing-panel-editor"
+                    data-sharing-panel="editor"
+                    hidden>
+
+                    <div class="sharing-panel-heading">
+                        <div>
+                            <h2 id="sharing-editor-heading">Nova pregação</h2>
+                            <p>
+                                Organize suas ideias livremente.
+                                Você poderá completar a mensagem aos poucos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form id="sharing-sermon-form">
+
+                        <input type="hidden" id="sharing-sermon-id">
+
+                        <!-- IDENTIFICAÇÃO -->
+                        <section class="sharing-form-section">
+                            <h3>Identificação</h3>
+
+                            <label class="sharing-field">
+                                Título da pregação
+                                <input type="text"
+                                    id="sharing-sermon-title"
+                                    maxlength="180"
+                                    placeholder="Ex.: A confiança em Deus nos dias difíceis">
+                            </label>
+
+                            <label class="sharing-field">
+                                Tema principal
+                                <input type="text"
+                                    id="sharing-sermon-theme"
+                                    maxlength="180"
+                                    placeholder="Informe o tema da mensagem">
+                            </label>
+
+                            <label class="sharing-field">
+                                Objetivo da mensagem
+                                <textarea id="sharing-sermon-objective"
+                                    rows="3"
+                                    placeholder="O que você deseja transmitir com esta mensagem?"></textarea>
+                            </label>
+
+                            <div class="sharing-form-grid">
+                                <label class="sharing-field">
+                                    Categoria
+                                    <select id="sharing-sermon-category-input">
+                                        <option value="">Selecione uma categoria</option>
+                                    </select>
+                                </label>
+
+                                <label class="sharing-field">
+                                    Público-alvo
+                                    <input type="text"
+                                        id="sharing-sermon-audience"
+                                        placeholder="Opcional">
+                                </label>
+                            </div>
+                        </section>
+
+                        <!-- FUNDAMENTAÇÃO BÍBLICA -->
+                        <section class="sharing-form-section">
+                            <h3>Fundamentação bíblica</h3>
+
+                            <label class="sharing-field">
+                                Passagem bíblica principal
+                                <input type="text"
+                                    id="sharing-sermon-main-passage"
+                                    placeholder="Ex.: Mateus 6:25-34">
+                            </label>
+
+                            <label class="sharing-field">
+                                Referências complementares
+                                <textarea id="sharing-sermon-references"
+                                    rows="3"
+                                    placeholder="Registre outras passagens relacionadas."></textarea>
+                            </label>
+                        </section>
+
+                        <!-- ESTUDOS EXISTENTES -->
+                        <section class="sharing-form-section">
+                            <div class="sharing-section-heading">
+                                <div>
+                                    <h3>Estudos utilizados</h3>
+                                    <p>
+                                        Vincule estudos dos nossos cadernos
+                                        sem modificar os registros originais.
+                                    </p>
+                                </div>
+
+                                <button type="button"
+                                    class="sharing-secondary-button"
+                                    id="sharing-add-studies">
+                                    + Adicionar estudos existentes
+                                </button>
+                            </div>
+
+                            <div id="sharing-linked-studies">
+                                <!-- Estudos vinculados inseridos pelo JavaScript -->
+                            </div>
+                        </section>
+
+                        <!-- DESENVOLVIMENTO -->
+                        <section class="sharing-form-section">
+                            <h3>Desenvolvimento da mensagem</h3>
+
+                            <label class="sharing-field">
+                                Introdução
+                                <textarea id="sharing-sermon-introduction"
+                                    rows="4"
+                                    placeholder="Como deseja introduzir o assunto?"></textarea>
+                            </label>
+
+                            <label class="sharing-field">
+                                Pontos principais
+                                <textarea id="sharing-sermon-points"
+                                    rows="6"
+                                    placeholder="Organize os principais pontos da mensagem."></textarea>
+                            </label>
+
+                            <div class="sharing-form-field">
+                            <label for="sharing-sermon-development">
+                                Desenvolvimento
+                            </label>
+                            <textarea
+                                id="sharing-sermon-development"
+                                rows="5"
+                                placeholder="Desenvolva a mensagem, explique o contexto e aprofunde os argumentos bíblicos..."
+                            ></textarea>
+                            </div>
+
+                            <label class="sharing-field">
+                                Aplicações práticas
+                                <textarea id="sharing-sermon-applications"
+                                    rows="4"
+                                    placeholder="Como essa mensagem pode ser aplicada à vida?"></textarea>
+                            </label>
+
+                            <label class="sharing-field">
+                                Conclusão
+                                <textarea id="sharing-sermon-conclusion"
+                                    rows="4"
+                                    placeholder="Como deseja concluir a mensagem?"></textarea>
+                            </label>
+                        </section>
+
+                        <!-- ANOTAÇÕES -->
+                        <section class="sharing-form-section">
+                            <h3>Anotações pessoais</h3>
+
+                            <label class="sharing-field">
+                                Observações e reflexões
+                                <textarea id="sharing-sermon-notes"
+                                    rows="5"
+                                    placeholder="Registre ideias, dúvidas e observações adicionais."></textarea>
+                            </label>
+                        </section>
+
+                        <div class="sharing-form-status"
+                            id="sharing-sermon-form-status"
+                            role="status"
+                            aria-live="polite"
+                            hidden></div>
+
+                        <footer class="sharing-form-actions">
+                            <button type="button"
+                                class="sharing-secondary-button"
+                                id="sharing-cancel-sermon">
+                                Cancelar
+                            </button>
+
+                            <button type="submit"
+                                class="sharing-primary-button"
+                                id="sharing-save-sermon">
+                                Salvar pregação
+                            </button>
+                        </footer>
+
+                    </form>
+                </div>
+
+                <!-- MODAL DE SELEÇÃO DE ESTUDOS -->
+                <dialog id="sharing-studies-dialog"
+                    class="sharing-dialog">
+
+                    <div class="sharing-dialog-content">
+
+                        <header class="sharing-dialog-heading">
+                            <div>
+                                <h2>Adicionar estudos existentes</h2>
+                                <p>
+                                    Selecione os estudos que deseja utilizar
+                                    nesta pregação.
+                                </p>
+                            </div>
+
+                            <button type="button"
+                                id="sharing-close-studies"
+                                class="sharing-dialog-close"
+                                aria-label="Fechar">
+                                ×
+                            </button>
+                        </header>
+
+                        <input type="search"
+                            id="sharing-study-search"
+                            placeholder="Pesquisar pelo título...">
+
+                        <select id="sharing-study-notebook-filter">
+                            <option value="">Todos os cadernos</option>
+                        </select>
+
+                        <div id="sharing-available-studies">
+                            <!-- Estudos disponíveis inseridos pelo JavaScript -->
+                        </div>
+
+                        <footer class="sharing-dialog-actions">
+                            <button type="button"
+                                class="sharing-secondary-button"
+                                id="sharing-cancel-study-selection">
+                                Cancelar
+                            </button>
+
+                            <button type="button"
+                                class="sharing-primary-button"
+                                id="sharing-confirm-studies">
+                                Adicionar selecionados
+                            </button>
+                        </footer>
+
+                    </div>
+                </dialog>
+
             </section>
-            <section class="content-section placeholder-section" id="section-oracoes" data-section-panel="oracoes" hidden>
-                <p class="eyebrow">FÉ, ESPERANÇA E GRATIDÃO</p><h1>Orações e reflexões</h1>
-                <p>Um registro íntimo dos pedidos, das reflexões, da gratidão e dos testemunhos que marcam nossa caminhada.</p>
-                <div class="coming-soon-note"><span>♡</span><div><strong>Este espaço será construído na última fase.</strong><small>Fase 8 — Registros, acompanhamentos e testemunhos.</small></div></div>
+
+
+            <!-- =========================================
+                ORAÇÕES E REFLEXÕES
+            ========================================= -->
+            <section
+                class="content-section prayers-section"
+                id="section-oracoes"
+                data-section-panel="oracoes"
+                hidden
+            >
+                <header class="prayers-heading">
+                    <div>
+                        <p class="eyebrow">NOSSA CAMINHADA COM DEUS</p>
+                        <h1>Orações e reflexões</h1>
+                        <p>
+                            Um espaço para guardar nossas orações, pensamentos,
+                            aprendizados e momentos importantes da caminhada.
+                        </p>
+                    </div>
+                </header>
+
+                <!-- AÇÕES -->
+                <div class="prayers-actions">
+                    <button
+                        type="button"
+                        class="sharing-primary-button"
+                        id="prayer-new-button"
+                    >
+                        + Nova oração
+                    </button>
+
+                    <button
+                        type="button"
+                        class="sharing-secondary-button"
+                        id="reflection-new-button"
+                    >
+                        + Nova reflexão
+                    </button>
+                </div>
+
+                <!-- LISTAGEM -->
+                <div id="prayers-list-panel">
+
+                    <div class="prayers-toolbar">
+                        <input
+                            type="search"
+                            id="prayers-search"
+                            placeholder="Pesquisar por título ou conteúdo..."
+                        >
+
+                        <select id="prayers-filter">
+                            <option value="all">Todos os registros</option>
+                            <option value="prayer">Orações</option>
+                            <option value="reflection">Reflexões</option>
+                        </select>
+                    </div>
+
+                    <p id="prayers-status" hidden></p>
+
+                    <div id="prayers-empty" hidden>
+                        <h2>Nenhum registro por enquanto</h2>
+                        <p>
+                            Este espaço está aberto para guardar aquilo
+                            que desejamos preservar em nossa caminhada.
+                        </p>
+                    </div>
+
+                    <div id="prayers-list" class="prayers-list"></div>
+                </div>
+
+                <!-- FORMULÁRIO -->
+                <div id="prayers-form-panel" hidden>
+
+                    <div class="prayers-form-heading">
+                        <h2 id="prayers-form-title">Nova oração</h2>
+                        <button type="button"
+                            id="prayers-form-back"
+                            class="sharing-secondary-button">
+                            Voltar
+                        </button>
+                    </div>
+
+                    <form id="prayers-form">
+
+                        <input type="hidden" id="prayers-id">
+
+                        <input type="hidden" id="prayers-type">
+
+                        <label class="sharing-field">
+                            Título (opcional)
+                            <input type="text" id="prayers-title"
+                                maxlength="150">
+                        </label>
+
+                        <label class="sharing-field">
+                            Texto
+                            <textarea id="prayers-content"
+                                rows="10"
+                                required
+                                placeholder="Escreva aqui..."></textarea>
+                        </label>
+
+                        <label class="sharing-field">
+                            Data do registro
+                            <input type="date" id="prayers-date" required>
+                        </label>
+
+                        <label class="sharing-field">
+                            Categoria (opcional)
+                            <input type="text" id="prayers-category"
+                                maxlength="80">
+                        </label>
+
+                        <label class="sharing-field"
+                            id="prayers-reference-field"
+                            hidden>
+                            Referência bíblica (opcional)
+                            <input type="text" id="prayers-reference"
+                                maxlength="150"
+                                placeholder="Ex.: Salmos 23:1-4">
+                        </label>
+
+                        <label class="sharing-field"
+                            id="prayers-notes-field">
+                            Observações adicionais (opcional)
+                            <textarea id="prayers-notes"
+                                rows="4"></textarea>
+                        </label>
+
+                        <p id="prayers-form-status" hidden></p>
+
+                        <div class="sharing-form-actions">
+                            <button type="button"
+                                id="prayers-cancel"
+                                class="sharing-secondary-button">
+                                Cancelar
+                            </button>
+
+                            <button type="submit"
+                                id="prayers-save"
+                                class="sharing-primary-button">
+                                Salvar registro
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- VISUALIZAÇÃO -->
+                <div id="prayers-view-panel" hidden>
+
+                    <button type="button"
+                        id="prayers-view-back"
+                        class="sharing-secondary-button">
+                        ← Voltar aos registros
+                    </button>
+
+                    <article class="prayers-view-card">
+                        <p id="prayers-view-type" class="eyebrow"></p>
+                        <h2 id="prayers-view-title"></h2>
+                        <p id="prayers-view-date"></p>
+
+                        <p id="prayers-view-category"></p>
+                        <p id="prayers-view-reference"></p>
+
+                        <div id="prayers-view-content"></div>
+
+                        <section id="prayers-view-notes-section">
+                            <h3>Observações adicionais</h3>
+                            <p id="prayers-view-notes"></p>
+                        </section>
+                    </article>
+                </div>
+
             </section>
+
 
             <footer class="viver-footer">
                 <span>Nosso viver em Deus</span><span>“Crescei na graça e conhecimento.” · 2 Pedro 3:18</span>
